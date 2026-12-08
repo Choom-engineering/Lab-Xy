@@ -79,6 +79,7 @@ Chaque machine ci-dessous est compilée depuis son dépôt, au tag référencé 
 | Ruchbah | frankoooooooo | https://github.com/frankoooooooo/cassiopeia | v1.0.0 | MIT License |
 | Sand | mmockett | https://github.com/mmockett/OP-XY-Nonagon | v0.10.0 | MIT License |
 | Schedar | frankoooooooo | https://github.com/frankoooooooo/cassiopeia | v1.0.0 | MIT License |
+| Sebastian | LAB_XY | https://github.com/Choom-engineering/Lab-Xy | local | MIT License |
 | Segin | frankoooooooo | https://github.com/frankoooooooo/cassiopeia | v1.0.0 | MIT License |
 | SID-6581 | mmockett | https://github.com/mmockett/OP-XY-MNMD | v1.3.5 | MIT License |
 | Sift | kristapskristaps | https://github.com/kristapskristaps/xy-machines | collection-v1.0.0 | MIT License |

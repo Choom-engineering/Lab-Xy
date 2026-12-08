@@ -1,0 +1,207 @@
+// Sebastian — presets d'usine : les vingt sons du FM-1 (firmware SEBASTIAN, app/dsp/seb_presets.c), dans le même
+// ordre, avec leur accord, leur strum et leur arpège (valeurs = unités réelles des paramètres, voir Params.h).
+// Généré depuis le firmware ; RBATTY en premier, INIT en dernier.
+#pragma once
+#include "Synth.h"
+#include <utility>
+
+namespace dmno
+{
+struct Preset
+{
+    const char* name;
+    std::vector<std::pair<const char*, float>> values;
+};
+
+inline const std::vector<Preset>& factoryPresets()
+{
+    static const std::vector<Preset> presets = {
+        { "RBATTY", {
+            { "dds1Wave", 2 }, { "dds1Super", 1 }, { "dds1SuperDetune", 0.45f }, { "dds1SuperMix", 0.8f },
+            { "dds1Level", 0.8f }, { "lfo2Shape", 1 }, { "lfo2Rate", 0.12f }, { "lfo2ToMorph", 0.25f },
+            { "dds2Shape", 2 }, { "dds2Octave", 1 }, { "dds2Level", 0.3f }, { "dds2Fine", 7 }, { "hpfCutoff", 140 },
+            { "vcfCutoff", 1900 }, { "vcfRes", 0.15f }, { "vcfEnvAmt", 0.45f }, { "vcfKeyTrack", 0.6f },
+            { "vcfSat", 0.2f }, { "vcfVel", 0.3f }, { "env1A", 0.9f }, { "env1D", 2.5f }, { "env1S", 0.4f },
+            { "env1R", 2.5f }, { "env2A", 0.7f }, { "env2D", 1.2f }, { "env2S", 0.9f }, { "env2R", 3.5f },
+            { "vcaVel", 0.4f }, { "lfo1Rate", 7 }, { "lfo1ToFilter", 0.15f }, { "lfo1Fade", 1.5f },
+            { "binaural", 1 }, { "binDetune", 0.4f }, { "binFilterOffset", 0.8f }, { "binLfoPhase", 0.46f },
+            { "drift", 0.6f }, { "bendRange", 2 }, { "drive", 0.3f }, { "chorusMode", 1 }, { "delayTime", 420 },
+            { "delayFeedback", 0.75f }, { "delayTone", 4000 }, { "delayPingPong", 1 }, { "delayMix", 0.3f },
+            { "masterVolume", -7 }, { "chordType", 13 }, { "strum", 14 }, { "arpOn", 1 }, { "arpMode", 2 },
+            { "arpRate", 1 }, { "arpGate", 85 }, { "arpOctaves", 1 } } },
+        // RACHAEL: a bright, soft pad: vowels drifting from A to O, an octave of triangle, a gentle filter breathing
+        { "RACHAEL", {
+            { "dds1Wave", 8 }, { "dds1Morph", 0.35f }, { "lfo2ToMorph", 0.35f }, { "lfo2Rate", 0.15f },
+            { "lfo2Shape", 1 }, { "dds1Super", 1 }, { "dds1SuperDetune", 0.25f }, { "dds1SuperMix", 0.45f },
+            { "dds2Shape", 2 }, { "dds2Octave", 1 }, { "dds2Level", 0.35f }, { "hpfCutoff", 120 },
+            { "vcfCutoff", 3200 }, { "vcfRes", 0.08f }, { "vcfEnvAmt", 0.25f }, { "vcfKeyTrack", 0.5f },
+            { "vcfSat", 0.1f }, { "env1A", 1 }, { "env1D", 2 }, { "env1S", 0.7f }, { "env1R", 2.5f },
+            { "env2A", 1.2f }, { "env2D", 1.5f }, { "env2S", 0.95f }, { "env2R", 3 }, { "vcaVel", 0.3f },
+            { "lfo1Rate", 0.25f }, { "lfo1ToFilter", 0.12f }, { "lfo1Fade", 2 }, { "binaural", 1 },
+            { "binDetune", 0.3f }, { "binFilterOffset", 0.2f }, { "binLfoPhase", 0.5f }, { "drift", 0.2f },
+            { "chorusMode", 1 }, { "delayTime", 460 }, { "delayFeedback", 0.45f }, { "delayTone", 6000 },
+            { "delayPingPong", 1 }, { "delayMix", 0.22f }, { "chordType", 11 }, { "strum", 25 } } },
+        // GAFF: a lead that wanders: vowel morphing, a fifth above, vibrato in opposite phase in each ear, glide
+        { "GAFF", {
+            { "dds1Wave", 9 }, { "dds1Morph", 0.4f }, { "lfo2ToMorph", 0.5f }, { "lfo2Rate", 0.3f },
+            { "lfo2Shape", 1 }, { "dds2Shape", 0 }, { "dds2Level", 0.45f }, { "dds2Coarse", 7 }, { "dds2Fine", 5 },
+            { "xmodDepth", 0.15f }, { "vcfCutoff", 2200 }, { "vcfRes", 0.35f }, { "vcfEnvAmt", 0.35f },
+            { "vcfKeyTrack", 0.6f }, { "vcfSat", 0.35f }, { "env1A", 0.02f }, { "env1D", 0.8f }, { "env1S", 0.5f },
+            { "env1R", 0.6f }, { "env2A", 0.02f }, { "env2D", 0.5f }, { "env2S", 0.9f }, { "env2R", 0.7f },
+            { "lfo1Rate", 5.8f }, { "lfo1ToPitch", 0.22f }, { "lfo1Delay", 0.35f }, { "lfo1Fade", 0.6f },
+            { "voiceMode", 1 }, { "portamento", 0.25f }, { "binaural", 1 }, { "binDetune", 0.5f },
+            { "binLfoPhase", 0.5f }, { "drift", 0.35f }, { "drive", 0.15f }, { "chorusMode", 2 },
+            { "delayTime", 375 }, { "delayFeedback", 0.55f }, { "delayPingPong", 1 }, { "delayMix", 0.35f } } },
+        // PRIS: a lead worn down: hollow and dark, a late slow vibrato, the pitch sagging like old tape, a long delay
+        { "PRIS", {
+            { "dds1Wave", 11 }, { "dds2Shape", 0 }, { "dds2Level", 0.35f }, { "dds2Fine", -10 },
+            { "vcfCutoff", 1100 }, { "vcfRes", 0.3f }, { "vcfEnvAmt", 0.3f }, { "vcfKeyTrack", 0.5f },
+            { "vcfSat", 0.3f }, { "env1A", 0.08f }, { "env1D", 1.5f }, { "env1S", 0.4f }, { "env1R", 1.2f },
+            { "env2A", 0.12f }, { "env2D", 1 }, { "env2S", 0.85f }, { "env2R", 1.4f }, { "lfo1Rate", 4.2f },
+            { "lfo1ToPitch", 0.15f }, { "lfo1Delay", 0.7f }, { "lfo1Fade", 1.2f }, { "lfo2Shape", 6 },
+            { "lfo2Rate", 0.2f }, { "lfo2ToPitch", 0.05f }, { "voiceMode", 1 }, { "portamento", 0.35f },
+            { "binaural", 1 }, { "binDetune", 0.25f }, { "drift", 0.6f }, { "chorusMode", 1 }, { "delayTime", 600 },
+            { "delayFeedback", 0.6f }, { "delayTone", 2500 }, { "delayPingPong", 1 }, { "delayMix", 0.35f } } },
+        // TYRELL: a lead bass that drives: Super saw over a pulse below, a snapping filter, arpeggiated up and down in minor
+        { "TYRELL", {
+            { "dds1Wave", 2 }, { "dds1Super", 1 }, { "dds1SuperDetune", 0.15f }, { "dds1SuperMix", 0.35f },
+            { "dds2Shape", 1 }, { "dds2Octave", -1 }, { "dds2Level", 0.55f }, { "dds2PW", 0.45f },
+            { "vcfCutoff", 700 }, { "vcfRes", 0.4f }, { "vcfEnvAmt", 0.6f }, { "vcfKeyTrack", 0.5f },
+            { "vcfSat", 0.5f }, { "vcfVel", 0.5f }, { "env1A", 0.002f }, { "env1D", 0.3f }, { "env1S", 0.2f },
+            { "env1R", 0.2f }, { "env2A", 0.002f }, { "env2D", 0.35f }, { "env2S", 0.4f }, { "env2R", 0.25f },
+            { "binaural", 1 }, { "binDetune", 0.2f }, { "binFilterOffset", 0.2f }, { "drift", 0.25f },
+            { "drive", 0.3f }, { "chorusMode", 1 }, { "delayTime", 375 }, { "delayFeedback", 0.35f },
+            { "delayMix", 0.2f }, { "chordType", 7 }, { "arpOn", 1 }, { "arpMode", 2 }, { "arpRate", 3 },
+            { "arpGate", 55 }, { "arpOctaves", 2 } } },
+        // KOWALSKI: a short, hard bass, arpeggiated root and octave in sixteenths
+        { "KOWALSKI", {
+            { "dds1Wave", 2 }, { "dds1Octave", -1 }, { "dds1Level", 0.9f }, { "dds2Shape", 1 }, { "dds2PW", 0.35f },
+            { "dds2Octave", -1 }, { "dds2Level", 0.5f }, { "dds2Fine", -6 }, { "vcfCutoff", 260 },
+            { "vcfRes", 0.5f }, { "vcfEnvAmt", 0.75f }, { "vcfKeyTrack", 0.3f }, { "vcfSat", 0.6f },
+            { "vcfVel", 0.4f }, { "env1A", 0.001f }, { "env1D", 0.16f }, { "env1S", 0.05f }, { "env1R", 0.08f },
+            { "env2A", 0.001f }, { "env2D", 0.22f }, { "env2S", 0 }, { "env2R", 0.06f }, { "binaural", 0 },
+            { "drift", 0.15f }, { "drive", 0.35f }, { "delayTime", 250 }, { "delayFeedback", 0.25f },
+            { "delayMix", 0.12f }, { "chordType", 1 }, { "arpOn", 1 }, { "arpMode", 0 }, { "arpRate", 3 },
+            { "arpGate", 35 }, { "arpOctaves", 1 } } },
+        // CHEW: cold and crystalline, never harsh: glass and sine shimmering at random, a soft ring, a long icy delay
+        { "CHEW", {
+            { "dds1Wave", 15 }, { "dds1Morph", 0.5f }, { "lfo2Shape", 5 }, { "lfo2Rate", 7 },
+            { "lfo2ToMorph", 0.4f }, { "dds2Shape", 2 }, { "dds2Octave", 1 }, { "dds2Level", 0.3f },
+            { "ringMod", 0.35f }, { "hpfCutoff", 250 }, { "vcfCutoff", 7000 }, { "vcfRes", 0.25f },
+            { "vcfEnvAmt", 0.2f }, { "vcfKeyTrack", 0.8f }, { "env1A", 0.4f }, { "env1D", 3 }, { "env1S", 0.6f },
+            { "env1R", 4 }, { "env2A", 0.6f }, { "env2D", 2 }, { "env2S", 0.8f }, { "env2R", 5 }, { "lfo1Shape", 6 },
+            { "lfo1Rate", 4 }, { "lfo1ToFilter", 0.12f }, { "lfo1ToPitch", 0.05f }, { "binaural", 1 },
+            { "binDetune", 0.8f }, { "binFilterOffset", 0.4f }, { "binLfoPhase", 0.75f }, { "drift", 0.5f },
+            { "chorusMode", 3 }, { "delayTime", 560 }, { "delayFeedback", 0.7f }, { "delayTone", 5000 },
+            { "delayPingPong", 1 }, { "delayMix", 0.4f }, { "masterVolume", -8 }, { "chordType", 4 },
+            { "strum", 60 } } },
+        { "BRADBURY", {
+            { "bendRange", 8 }, { "binDetune", 0.4f }, { "binFilterOffset", 0.8118f }, { "binLfoPhase", 0.4573f },
+            { "binaural", 1 }, { "chorusMode", 1 }, { "dds1Level", 0.8f }, { "dds1Morph", 0 }, { "dds1Octave", 0 },
+            { "dds1Super", 1 }, { "dds1SuperDetune", 0.45f }, { "dds1SuperMix", 0.8f }, { "dds1Wave", 2 },
+            { "dds2Coarse", 0 }, { "dds2Fine", 7 }, { "dds2Level", 0.25f }, { "dds2Octave", -1 }, { "dds2PW", 0.5f },
+            { "dds2Shape", 0 }, { "dds2Sync", 0 }, { "delayFeedback", 0.7791f }, { "delayMix", 0.3006f },
+            { "delayPingPong", 1 }, { "delayTime", 420 }, { "delayTone", 3999.9998f }, { "drift", 0.6162f },
+            { "drive", 0.3034f }, { "env1A", 0.9f }, { "env1D", 2.5f }, { "env1R", 2 }, { "env1S", 0.35f },
+            { "env1ToPitch", 0 }, { "env2A", 0.6f }, { "env2D", 1 }, { "env2R", 2.5f }, { "env2S", 0.9f },
+            { "hpfCutoff", 10 }, { "lfo1Delay", 0 }, { "lfo1Fade", 1.5f }, { "lfo1KeySync", 0 },
+            { "lfo1Rate", 7.067f }, { "lfo1Shape", 0 }, { "lfo1ToFilter", 0.15f }, { "lfo1ToPW", 0 },
+            { "lfo1ToPitch", 0 }, { "lfo2Rate", 0.5f }, { "lfo2Shape", 1 }, { "lfo2ToMorph", 0 }, { "lfo2ToPW", 0 },
+            { "lfo2ToPitch", 0 }, { "masterVolume", -6.3119f }, { "portamento", 0 }, { "ringMod", 0 },
+            { "unisonDetune", 0.3138f }, { "vcaVel", 0.5f }, { "vcfCutoff", 1644.1133f }, { "vcfEnvAmt", 0.45f },
+            { "vcfKeyTrack", 0.6f }, { "vcfRes", 0.15f }, { "vcfSat", 0.2f }, { "vcfVel", 0.3f }, { "voiceMode", 0 },
+            { "xmodDepth", 0 }, { "chordType", 12 }, { "strum", 14 } } },
+        // BRASS 80: the swelling saw brass of the same scores, mono-timbral and played as chords
+        { "BRASS 80", {
+            { "dds1Wave", 2 }, { "dds1Super", 1 }, { "dds1SuperDetune", 0.2f }, { "dds1SuperMix", 0.4f },
+            { "dds2Shape", 0 }, { "dds2Level", 0.5f }, { "dds2Fine", -8 }, { "vcfCutoff", 500 }, { "vcfRes", 0.12f },
+            { "vcfEnvAmt", 0.75f }, { "vcfKeyTrack", 0.6f }, { "vcfSat", 0.45f }, { "vcfVel", 0.7f },
+            { "env1A", 0.25f }, { "env1D", 1.2f }, { "env1S", 0.4f }, { "env1R", 0.6f }, { "env2A", 0.08f },
+            { "env2D", 0.8f }, { "env2S", 0.85f }, { "env2R", 0.6f }, { "vcaVel", 0.6f }, { "lfo1Rate", 5.5f },
+            { "lfo1ToPitch", 0.1f }, { "lfo1Delay", 0.4f }, { "lfo1Fade", 0.8f }, { "binaural", 1 },
+            { "binDetune", 0.25f }, { "binFilterOffset", 0.15f }, { "drift", 0.35f }, { "drive", 0.2f },
+            { "chorusMode", 1 }, { "delayTime", 360 }, { "delayFeedback", 0.3f }, { "delayMix", 0.15f },
+            { "chordType", 5 }, { "strum", 6 } } },
+        // RAINFALL: glass plucks in open fifths, struck and left to ring in the delay
+        { "RAINFALL", {
+            { "dds1Wave", 15 }, { "dds1Morph", 0.2f }, { "dds2Shape", 2 }, { "dds2Octave", 1 },
+            { "dds2Level", 0.35f }, { "vcfCutoff", 4500 }, { "vcfRes", 0.15f }, { "vcfEnvAmt", 0.4f },
+            { "vcfKeyTrack", 0.8f }, { "vcfVel", 0.6f }, { "env1A", 0.001f }, { "env1D", 0.9f }, { "env1S", 0.1f },
+            { "env1R", 1.5f }, { "env2A", 0.001f }, { "env2D", 1.8f }, { "env2S", 0 }, { "env2R", 2 },
+            { "vcaVel", 0.8f }, { "binaural", 1 }, { "binDetune", 0.5f }, { "binFilterOffset", 0.35f },
+            { "drift", 0.3f }, { "chorusMode", 1 }, { "delayTime", 540 }, { "delayFeedback", 0.6f },
+            { "delayTone", 2500 }, { "delayPingPong", 1 }, { "delayMix", 0.4f }, { "chordType", 3 }, { "strum", 25 } } },
+        { "BINAURAL SUPER PAD", {
+            { "dds1Wave", 2 }, { "dds1Super", 1 }, { "dds1SuperDetune", 0.45f }, { "dds1SuperMix", 0.8f },
+            { "dds2Shape", 0 }, { "dds2Level", 0.25f }, { "dds2Fine", 7 }, { "dds2Octave", -1 },
+            { "vcfCutoff", 1400 }, { "vcfRes", 0.15f }, { "vcfEnvAmt", 0.45f }, { "vcfKeyTrack", 0.6f },
+            { "env1A", 0.9f }, { "env1D", 2.5f }, { "env1S", 0.35f }, { "env1R", 2 }, { "env2A", 0.6f },
+            { "env2D", 1 }, { "env2S", 0.9f }, { "env2R", 2.5f }, { "lfo1Rate", 0.35f }, { "lfo1ToFilter", 0.15f },
+            { "lfo1Fade", 1.5f }, { "binaural", 1 }, { "binDetune", 0.4f }, { "binFilterOffset", 0.25f },
+            { "binLfoPhase", 0.5f }, { "chorusMode", 1 }, { "delayMix", 0.2f }, { "delayTime", 420 },
+            { "delayFeedback", 0.4f } } },
+        { "SUPER SAW LEAD", {
+            { "dds1Wave", 2 }, { "dds1Super", 1 }, { "dds1SuperDetune", 0.6f }, { "dds1SuperMix", 0.9f },
+            { "dds2Shape", 1 }, { "dds2Level", 0.3f }, { "dds2PW", 0.3f }, { "lfo1ToPW", 0.2f },
+            { "lfo1Rate", 0.8f }, { "vcfCutoff", 5000 }, { "vcfRes", 0.1f }, { "vcfEnvAmt", 0.3f },
+            { "env1A", 0.005f }, { "env1D", 0.6f }, { "env1S", 0.5f }, { "env1R", 0.4f }, { "env2A", 0.003f },
+            { "env2D", 0.3f }, { "env2S", 1 }, { "env2R", 0.4f }, { "voiceMode", 0 }, { "binaural", 1 },
+            { "binDetune", 0.5f }, { "drive", 0.25f }, { "chorusMode", 2 }, { "delayMix", 0.3f },
+            { "delayTime", 375 }, { "delayFeedback", 0.45f } } },
+        { "LADDER BASS", {
+            { "dds1Wave", 2 }, { "dds1Octave", -1 }, { "dds2Shape", 1 }, { "dds2Octave", -2 }, { "dds2PW", 0.5f },
+            { "dds2Level", 0.6f }, { "dds1Level", 0.9f }, { "vcfCutoff", 180 }, { "vcfRes", 0.45f },
+            { "vcfEnvAmt", 0.7f }, { "vcfSat", 0.6f }, { "vcfKeyTrack", 0.2f }, { "env1A", 0.002f },
+            { "env1D", 0.25f }, { "env1S", 0.1f }, { "env1R", 0.15f }, { "env2A", 0.002f }, { "env2D", 0.4f },
+            { "env2S", 0.7f }, { "env2R", 0.12f }, { "voiceMode", 1 }, { "binaural", 0 }, { "portamento", 0.2f },
+            { "drive", 0.35f } } },
+        { "VOWEL KEYS", {
+            { "dds1Wave", 8 }, { "dds1Morph", 0.3f }, { "lfo2ToMorph", 0.6f }, { "lfo2Rate", 0.25f },
+            { "dds2Shape", 2 }, { "dds2Level", 0.3f }, { "dds2Octave", -1 }, { "vcfCutoff", 3200 },
+            { "vcfRes", 0.3f }, { "vcfEnvAmt", 0.35f }, { "vcfVel", 0.6f }, { "env1A", 0.01f }, { "env1D", 1.2f },
+            { "env1S", 0.2f }, { "env1R", 0.6f }, { "env2A", 0.004f }, { "env2D", 1.5f }, { "env2S", 0.4f },
+            { "env2R", 0.7f }, { "vcaVel", 0.7f }, { "binaural", 1 }, { "binDetune", 0.25f }, { "chorusMode", 3 } } },
+        { "SYNC SCREAM", {
+            { "dds1Wave", 2 }, { "dds1Level", 0.3f }, { "dds2Shape", 0 }, { "dds2Sync", 1 }, { "dds2Level", 0.9f },
+            { "dds2Coarse", 7 }, { "env1ToPitch", 0.6f }, { "vcfCutoff", 6000 }, { "vcfRes", 0.2f },
+            { "vcfEnvAmt", 0.2f }, { "vcfSat", 0.4f }, { "env1A", 0.002f }, { "env1D", 0.8f }, { "env1S", 0 },
+            { "env1R", 0.3f }, { "env2A", 0.002f }, { "env2D", 0.5f }, { "env2S", 0.8f }, { "env2R", 0.3f },
+            { "voiceMode", 3 }, { "unisonDetune", 0.15f }, { "binaural", 0 }, { "drive", 0.4f },
+            { "delayMix", 0.25f } } },
+        { "GLASS BELLS", {
+            { "dds1Wave", 15 }, { "dds2Shape", 2 }, { "dds2Level", 0.5f }, { "dds2Coarse", 7 }, { "ringMod", 0.8f },
+            { "dds1Level", 0.5f }, { "vcfCutoff", 9000 }, { "vcfRes", 0.05f }, { "vcfEnvAmt", 0.3f },
+            { "vcfKeyTrack", 1 }, { "env1A", 0.001f }, { "env1D", 1.5f }, { "env1S", 0 }, { "env1R", 2 },
+            { "env2A", 0.001f }, { "env2D", 2.5f }, { "env2S", 0 }, { "env2R", 3 }, { "vcaVel", 0.8f },
+            { "binaural", 1 }, { "binDetune", 0.6f }, { "binFilterOffset", 0.4f }, { "chorusMode", 1 },
+            { "delayMix", 0.35f }, { "delayTime", 500 }, { "delayFeedback", 0.5f } } },
+        { "X-MOD METAL", {
+            { "dds1Wave", 13 }, { "dds2Shape", 0 }, { "dds2Coarse", 5 }, { "dds2Level", 0 }, { "xmodDepth", 0.55f },
+            { "vcfCutoff", 2500 }, { "vcfRes", 0.4f }, { "vcfEnvAmt", 0.6f }, { "vcfSat", 0.5f },
+            { "env1A", 0.003f }, { "env1D", 0.7f }, { "env1S", 0.15f }, { "env1R", 0.5f }, { "env2A", 0.003f },
+            { "env2D", 0.9f }, { "env2S", 0.3f }, { "env2R", 0.6f }, { "binaural", 1 }, { "binDetune", 0.3f },
+            { "lfo1Rate", 5.5f }, { "lfo1ToFilter", 0.1f }, { "lfo1Fade", 0.8f }, { "chorusMode", 2 } } },
+        { "ORGAN DRAWBARS", {
+            { "dds1Wave", 7 }, { "dds2Shape", 2 }, { "dds2Octave", 1 }, { "dds2Level", 0.2f }, { "vcfCutoff", 7000 },
+            { "vcfRes", 0 }, { "vcfEnvAmt", 0 }, { "env1S", 1 }, { "env2A", 0.003f }, { "env2D", 0.1f },
+            { "env2S", 1 }, { "env2R", 0.08f }, { "vcaVel", 0.1f }, { "lfo1Rate", 6.2f }, { "lfo1ToPitch", 0.12f },
+            { "binaural", 1 }, { "binDetune", 0.2f }, { "binLfoPhase", 0.5f }, { "chorusMode", 3 },
+            { "drive", 0.2f } } },
+        { "RANDOM DRIFT SEQUENCE", {
+            { "dds1Wave", 3 }, { "dds2Shape", 1 }, { "dds2PW", 0.2f }, { "dds2Level", 0.5f }, { "dds2Octave", -1 },
+            { "lfo2Shape", 5 }, { "lfo2Rate", 6 }, { "lfo2ToPW", 0.4f }, { "vcfCutoff", 900 }, { "vcfRes", 0.65f },
+            { "vcfEnvAmt", 0.5f }, { "lfo1Shape", 5 }, { "lfo1Rate", 3 }, { "lfo1ToFilter", 0.35f },
+            { "env1A", 0.002f }, { "env1D", 0.18f }, { "env1S", 0 }, { "env1R", 0.1f }, { "env2A", 0.002f },
+            { "env2D", 0.25f }, { "env2S", 0 }, { "env2R", 0.1f }, { "binaural", 1 }, { "binFilterOffset", 0.5f },
+            { "delayMix", 0.3f }, { "delayTime", 250 }, { "delayFeedback", 0.55f } } },
+        { "INIT", {} },
+    };
+    return presets;
+}
+
+inline void applyPreset (Synth& synth, const Preset& preset)
+{
+    for (int i = 0; i < kNumParams; ++i) if (! isGlobalParam (i)) synth.setParam ((P) i, def ((P) i).def);
+    for (const auto& kv : preset.values) synth.setParamById (kv.first, kv.second);
+}
+} // namespace dmno

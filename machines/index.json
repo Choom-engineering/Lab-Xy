@@ -2612,5 +2612,55 @@
   ],
   "presets": [],
   "license": "MIT License"
+ },
+ {
+  "id": "sebastian",
+  "kind": "synth",
+  "name": "Sebastian",
+  "description": "Binaural hybrid polysynth from the Sebastian VST: two ears per voice, sixteen morphing waves with Super, a second oscillator, a resonant ladder and drift, under an engraved oak that splits in two as it plays.",
+  "maintainer": "LAB_XY",
+  "repository": "https://github.com/Choom-engineering/Lab-Xy",
+  "tag": "local",
+  "keywords": [
+   "binaural",
+   "pad",
+   "supersaw",
+   "wavetable",
+   "ladder",
+   "stereo"
+  ],
+  "params": [
+   "Wave",
+   "Morph",
+   "Cutoff",
+   "Reso",
+   "Binaural",
+   "Drift",
+   "Env Amt",
+   "Osc 2"
+  ],
+  "presets": [
+   "Rbatty",
+   "Rachael",
+   "Gaff",
+   "Pris",
+   "Tyrell",
+   "Kowalski",
+   "Chew",
+   "Bradbury",
+   "Brass 80",
+   "Rainfall",
+   "Binaural Super Pad",
+   "Super Saw Lead",
+   "Ladder Bass",
+   "Vowel Keys",
+   "Sync Scream",
+   "Glass Bells",
+   "X-Mod Metal",
+   "Organ Drawbars",
+   "Random Drift Sequence",
+   "init"
+  ],
+  "license": "MIT License"
  }
 ]
