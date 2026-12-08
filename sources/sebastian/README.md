@@ -19,9 +19,9 @@ Env Amt, Osc 2. Shift row: Super, Shape 2, Tune 2, Ring / XMod, F Attack,
 F Decay, Drive. The twenty factory sounds come from the plugin's own list
 (`tools/plugin/presets.txt`), converted by `tools/definition.py`.
 
-**The screen.** An engraved oak, cut into scanlines (`tools/tree.py`), between
-an owl, whose eyes light while notes play, and the OFF WORLD badge (striped
-letters in a slanted frame), set in the plugin's own Syncopate (Apache 2.0, `tools/plugin/fonts/`).
+**The screen.** An engraved oak, cut into scanlines (`tools/tree.py`), standing
+alone. (An owl and an OFF WORLD badge for its sides are kept in
+`tools/build_assets.py` behind `SIDE_MARKS`, off.)
 Opening the page engraves it from the ground up; Cutoff lights it, Drift sways
 its crown; while a note plays a band of light climbs it and it splits into two
 trees, even lines for the left ear and odd for the right, as far apart as

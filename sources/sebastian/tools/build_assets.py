@@ -252,13 +252,17 @@ def chunk(lines, cap=10):
     return out
 
 
+SIDE_MARKS = False
+
+
 def artwork():
     groups = []                 # (group, lines): 0 tree, 1 owl, 2 owl eyes, 3 the words
     groups.append((0, tree.scanlines(tree.build_mask())))
-    body, eyes = owl_masks()
-    groups.append((1, tree.scanlines(body, 100, 214)))
-    groups.append((2, tree.scanlines(eyes, 100, 214, pitch=1)))
-    groups.append((3, chunk(tree.scanlines(word_mask(), 100, 204, cap=0, pitch=1))))
+    if SIDE_MARKS:              # the owl and the OFF WORLD badge, set aside: the oak stands alone
+        body, eyes = owl_masks()
+        groups.append((1, tree.scanlines(body, 100, 214)))
+        groups.append((2, tree.scanlines(eyes, 100, 214, pitch=1)))
+        groups.append((3, chunk(tree.scanlines(word_mask(), 100, 204, cap=0, pitch=1))))
     first = 8
     body_svg, meta = [], []     # meta: (y, origin x, group)
     for group, lines in groups:
