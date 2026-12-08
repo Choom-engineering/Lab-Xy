@@ -1456,7 +1456,7 @@ function demoProjects() {
   return [idm, house, techno, jazz];
 }
 
-const VERSION = '40';
+const VERSION = '41';
 // Remise à zéro : ?reset dans l'adresse, ou le bouton « Réinitialiser ».
 if (new URLSearchParams(location.search).has('reset')) {
   try { localStorage.removeItem('xy-studio-v2'); } catch (e) {}
