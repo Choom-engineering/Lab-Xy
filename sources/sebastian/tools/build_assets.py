@@ -11,6 +11,7 @@ panel.svg.fragment
 Re-run after changing the waves, the tree or the node budget; commit the output.
 """
 import math, pathlib, sys
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import tree
 
@@ -168,36 +169,111 @@ def piece_path(runs, ox):
     return 'M' + ' L'.join(f'{fmt(x - ox)} {fmt(y)}' for x, y in pts) + ' Z'
 
 
+S = tree.S
+
+
+def owl_masks(cx=62, base=211):
+    """An engraved owl perched on a stub of branch: body and, apart, its eyes."""
+    w, h = tree.W * S, tree.H * S
+    body = Image.new('L', (w, h), 0); d = ImageDraw.Draw(body)
+    eyes = Image.new('L', (w, h), 0); e = ImageDraw.Draw(eyes)
+    X = lambda v: (cx + v) * S
+    Y = lambda v: (base + v) * S
+    # body: an egg, wider at the bottom, and the head above it
+    d.ellipse((X(-22), Y(-58), X(22), Y(-2)), fill=255)
+    d.ellipse((X(-20), Y(-80), X(20), Y(-44)), fill=255)
+    # ear tufts
+    d.polygon([(X(-19), Y(-66)), (X(-24), Y(-88)), (X(-9), Y(-76))], fill=255)
+    d.polygon([(X(19), Y(-66)), (X(24), Y(-88)), (X(9), Y(-76))], fill=255)
+    # facial disc: dark rings around the eyes, a bridge between them
+    for sx in (-1, 1):
+        d.ellipse((X(sx * 9 - 9), Y(-71), X(sx * 9 + 9), Y(-53)), fill=0)
+        e.ellipse((X(sx * 9 - 5.5), Y(-67.5), X(sx * 9 + 5.5), Y(-56.5)), fill=255)
+        e.ellipse((X(sx * 9 - 2), Y(-64), X(sx * 9 + 2), Y(-60)), fill=0)     # pupil
+    # beak
+    d.polygon([(X(-3), Y(-54)), (X(3), Y(-54)), (X(0), Y(-46))], fill=0)
+    # wings: dark crescents down each side
+    for sx in (-1, 1):
+        d.chord((X(sx * 14 - 12), Y(-44), X(sx * 14 + 12), Y(-6)), 0, 360, fill=0)
+        d.chord((X(sx * 12 - 11), Y(-46), X(sx * 12 + 11), Y(-8)), 0, 360, fill=255)
+        d.line((X(sx * 21), Y(-36), X(sx * 15), Y(-8)), fill=0, width=int(1.6 * S))
+    # chest: rows of small chevrons
+    for row in range(3):
+        yy = -38 + row * 9
+        for col in ((-1, 1) if row & 1 else (-2, 0, 2)):
+            xx = col * 4.5
+            d.line((X(xx - 3.2), Y(yy), X(xx), Y(yy + 3), X(xx + 3.2), Y(yy)), fill=0, width=int(1.2 * S))
+    # talons on a stub of branch
+    d.rectangle((X(-30), Y(-1), X(30), Y(3)), fill=255)
+    for sx in (-6, -3, 3, 6):
+        d.rectangle((X(sx - 0.8), Y(-4), X(sx + 0.8), Y(0)), fill=255)
+    blur = ImageFilter.GaussianBlur(S * 0.2)
+    return body.filter(blur), eyes.filter(blur)
+
+
+def word_mask(cx=420, base=196):
+    """OFF WORLDS in the plugin's own wordmark face (Syncopate Bold), engraved."""
+    w, h = tree.W * S, tree.H * S
+    img = Image.new('L', (w, h), 0); d = ImageDraw.Draw(img)
+    font = ImageFont.truetype(str(ROOT / 'tools/plugin/fonts/SyncopateBold.ttf'), 24 * S)
+    small = ImageFont.truetype(str(ROOT / 'tools/plugin/fonts/SyncopateBold.ttf'), 15 * S)
+    for text, f, y in (('OFF', font, base - 74), ('WORLDS', small, base - 44)):
+        box = d.textbbox((0, 0), text, font=f)
+        tw = box[2] - box[0]
+        d.text((cx * S - tw / 2 - box[0], y * S - box[1]), text, font=f, fill=255)
+    # two rules frame the mark, and a short one under it
+    d.rectangle(((cx - 48) * S, (base - 80) * S, (cx + 48) * S, (base - 79.4) * S), fill=255)
+    d.rectangle(((cx - 48) * S, (base - 28) * S, (cx + 48) * S, (base - 27.4) * S), fill=255)
+    return img
+
+
+def chunk(lines, cap=10):
+    out = []
+    for L in lines:
+        segs = L['segs']
+        for i in range(0, len(segs), cap):
+            out.append({'y': L['y'], 'segs': segs[i:i + cap]})
+    return out
+
+
 def artwork():
-    lines = tree.scanlines(tree.build_mask())
-    ps = pieces(lines)
+    groups = []                 # (group, lines): 0 tree, 1 owl, 2 owl eyes, 3 the words
+    groups.append((0, tree.scanlines(tree.build_mask())))
+    body, eyes = owl_masks()
+    groups.append((1, tree.scanlines(body, 100, 214)))
+    groups.append((2, tree.scanlines(eyes, 100, 214, pitch=1)))
+    groups.append((3, chunk(tree.scanlines(word_mask(), 100, 204, cap=0, pitch=1))))
     first = 8
-    body = []
-    meta = []                       # (y, centre x) per piece, for display.cpp
-    for k, (y, runs) in enumerate(ps):
-        ox = round((runs[0][0] + runs[-1][1]) / 2)
-        body.append(f'<path id="sebastian_node_{first + k}" transform="matrix(1 0 0 1 {ox} {y})" '
-                    f'd="{piece_path(runs, ox)}" fill="#DDDDDD" stroke="#DDDDDD" stroke-width="0.01"/>\n')
-        meta.append((y, ox))
-    ground = first + len(ps)
-    body.append(f'<path id="sebastian_node_{ground}" transform="matrix(1 0 0 1 240 {tree.GROUND + 1})" '
-                f'd="M-92 0 L92 0 L92 0.6 L-92 0.6 Z" fill="#AAAAAA" stroke="#AAAAAA" stroke-width="0.01"/>\n')
+    body_svg, meta = [], []     # meta: (y, origin x, group)
+    for group, lines in groups:
+        for (y, runs) in pieces(lines):
+            ox = round((runs[0][0] + runs[-1][1]) / 2)
+            k = first + len(meta)
+            body_svg.append(f'<path id="sebastian_node_{k}" transform="matrix(1 0 0 1 {ox} {y})" '
+                            f'd="{piece_path(runs, ox)}" fill="#DDDDDD" stroke="#DDDDDD" stroke-width="0.01"/>\n')
+            meta.append((y, ox, group))
+    ground = first + len(meta)
+    body_svg.append(f'<path id="sebastian_node_{ground}" transform="matrix(1 0 0 1 240 {tree.GROUND + 1})" '
+                    f'd="M-80 0 L80 0 L80 0.6 L-80 0.6 Z" fill="#AAAAAA" stroke="#AAAAAA" stroke-width="0.01"/>\n')
     pal = ''.join(f'<circle id="sebastian_palette_{i}" cx="640" cy="0" r="1" fill="#{v:02x}{v:02x}{v:02x}" '
                   f'stroke="#{v:02x}{v:02x}{v:02x}" stroke-width="0.01"/>\n'
                   for i, v in enumerate(round(i * 255 / 15) for i in range(16)))
-    (ROOT / 'panel.svg.fragment').write_text('<g id="sebastian_panel">\n' + HEADER + ''.join(body) + pal + '</g>\n')
-    top = min(y for y, _ in meta)
+    (ROOT / 'panel.svg.fragment').write_text('<g id="sebastian_panel">\n' + HEADER + ''.join(body_svg) + pal + '</g>\n')
+    top = min(y for y, _, g in meta if g == 0)
     gen = ['// Generated by tools/build_assets.py. Do not edit.',
-           '// The engraved oak: one artwork node per scanline piece, bottom to top.',
+           '// The engraving: one artwork node per scanline piece of the oak, the owl,',
+           '// its eyes and the OFF WORLDS mark.',
            '#pragma once', '#include <opxy/types.hpp>',
-           f'#define SEB_TREE_FIRST_NODE {first}', f'#define SEB_TREE_PIECES {len(ps)}',
+           f'#define SEB_TREE_FIRST_NODE {first}', f'#define SEB_TREE_PIECES {len(meta)}',
            f'#define SEB_GROUND_NODE {ground}', f'#define SEB_NODES {ground + 1}',
-           f'#define SEB_TREE_TOP {top}', f'#define SEB_TREE_GROUND {tree.GROUND}', '']
-    gen.append('// Each piece: its scanline y and its origin x (pixels); the order is the artwork\'s.')
-    gen.append('static const opxy::u16 seb_piece_y[SEB_TREE_PIECES] = {' + ', '.join(str(y) for y, _ in meta) + '};')
-    gen.append('static const opxy::u16 seb_piece_x[SEB_TREE_PIECES] = {' + ', '.join(str(x) for _, x in meta) + '};')
+           f'#define SEB_TREE_TOP {top}', f'#define SEB_TREE_GROUND {tree.GROUND}',
+           '#define SEB_OAK 0', '#define SEB_OWL 1', '#define SEB_EYES 2', '#define SEB_WORDS 3', '']
+    gen.append('// Each piece: its scanline y, its origin x (pixels) and what it belongs to.')
+    gen.append('static const opxy::u16 seb_piece_y[SEB_TREE_PIECES] = {' + ', '.join(str(m[0]) for m in meta) + '};')
+    gen.append('static const opxy::u16 seb_piece_x[SEB_TREE_PIECES] = {' + ', '.join(str(m[1]) for m in meta) + '};')
+    gen.append('static const opxy::u8 seb_piece_group[SEB_TREE_PIECES] = {' + ', '.join(str(m[2]) for m in meta) + '};')
     (ROOT / 'tree.h').write_text('\n'.join(gen) + '\n')
-    print('artwork:', len(ps), 'pieces,', ground + 1, 'nodes')
+    print('artwork:', len(meta), 'pieces,', ground + 1, 'nodes')
 
 
 if __name__ == '__main__':

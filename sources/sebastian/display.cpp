@@ -122,6 +122,14 @@ inline void display(DisplayState& state, const Input& input, Frame& frame) {
         const i32 y = seb_piece_y[k];
         const i32 h = (SEB_TREE_GROUND - y) * 1024 / SPAN;   // 0 at the ground, 1024 at the crown
         if (SEB_TREE_GROUND - y > engraved) { hide(frame, node); continue; }
+        const u32 group = seb_piece_group[k];
+        if (group != SEB_OAK) {
+            // the owl and the mark stay put; the owl's eyes light with the notes
+            i32 tone = group == SEB_WORDS ? 12 : group == SEB_OWL ? 10 : 8 + ((7 * state.glow) >> 10);
+            if (!still && engraved - (SEB_TREE_GROUND - y) < 6) tone += 2;
+            place(frame, node, seb_piece_x[k] * unit, y * unit, unit, static_cast<u32>(clamp(tone, 0, 15)), fill_and_stroke);
+            continue;
+        }
         // brightness: lit up to the cutoff, fading above it
         i32 shade = 13;
         const i32 lit = cutoff + (cutoff >> 3) + 60;

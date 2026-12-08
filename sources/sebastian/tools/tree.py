@@ -24,7 +24,7 @@ def build_mask(seed=0x5EB):
     d = ImageDraw.Draw(img)
     gx, gy = CX * S, GROUND * S
     ty = 172 * S                       # top of the trunk, where the limbs fork
-    ccx, ccy, rx, ry = CX * S, 112 * S, 150 * S, 64 * S   # the dome
+    ccx, ccy, rx, ry = CX * S, 108 * S, 104 * S, 64 * S   # the dome
 
     def in_dome(x, y):
         u, v = (x - ccx) / rx, (y - ccy) / ry
@@ -51,14 +51,14 @@ def build_mask(seed=0x5EB):
         for k in (-1, 1):
             a = ang + k * rnd.uniform(0.28, 0.55)
             grow(x1, y1, a, length * rnd.uniform(0.62, 0.78), width * 0.62, depth - 1)
-    for a in (150, 126, 102, 78, 54, 30):
-        grow(gx + (a - 90) * 0.06 * S, ty, math.radians(a + rnd.uniform(-6, 6)),
-             rnd.uniform(28, 36) * S, 6.0 * S, 2)
+    for a in (142, 122, 101, 79, 58, 38):
+        grow(gx + (a - 90) * 0.05 * S, ty, math.radians(a + rnd.uniform(-6, 6)),
+             rnd.uniform(24, 30) * S, 5.0 * S, 2)
 
     # --- leaf clumps, painted from the bottom up -----------------------------
     clumps = []
     tries = 0
-    while len(clumps) < 150 and tries < 20000:
+    while len(clumps) < 115 and tries < 20000:
         tries += 1
         x = ccx + rnd.uniform(-1, 1) * rx
         y = ccy + rnd.uniform(-1, 1) * ry
@@ -85,7 +85,7 @@ def build_mask(seed=0x5EB):
             bl, bt = r * rnd.uniform(0.18, 0.4), r * rnd.uniform(0.05, 0.09)
             d.ellipse((bx - bl, by - bt, bx + bl, by + bt), fill=0)
     # loose leaves around the outline
-    for _ in range(900):
+    for _ in range(650):
         x = ccx + rnd.uniform(-1.08, 1.08) * rx
         y = ccy + rnd.uniform(-1.12, 1.0) * ry
         u, v = (x - ccx) / rx, (y - ccy) / ry
@@ -95,7 +95,7 @@ def build_mask(seed=0x5EB):
             d.ellipse((x - s * 1.3, y - s * 0.5, x + s * 1.3, y + s * 0.5), fill=255)
 
     # the hollow under the crown: dark, with the limbs fanning through it
-    hx, hy, hrx, hry = ccx, 160 * S, 100 * S, 30 * S
+    hx, hy, hrx, hry = ccx, 158 * S, 70 * S, 28 * S
     cav = blob(hx, hy, 1, 0.0, n=48)
     cav = [(hx + (px - hx) * hrx, hy + (py - hy) * hry / 0.82) for px, py in cav]
     jag = []
@@ -107,7 +107,7 @@ def build_mask(seed=0x5EB):
         if wd >= 1.0 * S:
             d.line((x0, y0, x1, y1), fill=255, width=max(S, int(wd)))
     # hanging clumps over the hollow keep its upper edge leafy
-    for _ in range(14):
+    for _ in range(10):
         x = hx + rnd.uniform(-0.85, 0.85) * hrx
         y = hy - hry * rnd.uniform(0.7, 1.1)
         r = rnd.uniform(6, 10) * S
@@ -118,19 +118,19 @@ def build_mask(seed=0x5EB):
     pts = []
     for i in range(41):
         t = i / 40
-        pts.append((gx - (8 + 16 * (1 - t) ** 5 + 3 * t) * S, gy - t * (gy - ty + 6 * S)))
+        pts.append((gx - (6.5 + 13 * (1 - t) ** 5 + 3 * t) * S, gy - t * (gy - ty + 6 * S)))
     for i in range(40, -1, -1):
         t = i / 40
-        pts.append((gx + (8 + 17 * (1 - t) ** 5 + 3 * t) * S, gy - t * (gy - ty + 6 * S)))
+        pts.append((gx + (6.5 + 14 * (1 - t) ** 5 + 3 * t) * S, gy - t * (gy - ty + 6 * S)))
     d.polygon(pts, fill=255)
-    for k in (-5, -1, 3, 6):
+    for k in (-4, 0, 4):
         d.line((gx + k * S, gy - 3 * S, gx + k * 0.8 * S, ty + 2 * S), fill=0, width=int(0.8 * S))
     return img.filter(ImageFilter.GaussianBlur(S * 0.25))
 
 
-def scanlines(mask):
+def scanlines(mask, top=TOP, bottom=GROUND, cap=10, pitch=PITCH):
     lines = []
-    for y in range(TOP, GROUND, PITCH):
+    for y in range(top, bottom, pitch):
         row = int((y + 0.5) * S)
         segs, start = [], None
         for X in range(W * S):
@@ -150,7 +150,7 @@ def scanlines(mask):
                 merged.append([a, b])
         merged = [[round(a, 2), round(b, 2)] for a, b in merged if b - a >= 1.0]
         # a node outline holds at most 64 points: 6 per run, so 10 runs
-        while len(merged) > 10:
+        while cap and len(merged) > cap:
             gaps = [(merged[i + 1][0] - merged[i][1], i) for i in range(len(merged) - 1)]
             _, i = min(gaps)
             merged[i][1] = merged[i + 1][1]; del merged[i + 1]
