@@ -1,0 +1,154 @@
+<g id="barcode_panel">
+  <circle id="barcode_palette_0" cx="-100" cy="-100" r="1" fill="#000000" stroke="#000000" stroke-width="1"/>
+  <circle id="barcode_palette_1" cx="-100" cy="-100" r="1" fill="#191919" stroke="#191919" stroke-width="1"/>
+  <circle id="barcode_palette_2" cx="-100" cy="-100" r="1" fill="#323232" stroke="#323232" stroke-width="1"/>
+  <circle id="barcode_palette_3" cx="-100" cy="-100" r="1" fill="#4B4B4B" stroke="#4B4B4B" stroke-width="1"/>
+  <circle id="barcode_palette_4" cx="-100" cy="-100" r="1" fill="#646464" stroke="#646464" stroke-width="1"/>
+  <circle id="barcode_palette_5" cx="-100" cy="-100" r="1" fill="#7D7D7D" stroke="#7D7D7D" stroke-width="1"/>
+  <circle id="barcode_palette_6" cx="-100" cy="-100" r="1" fill="#969696" stroke="#969696" stroke-width="1"/>
+  <circle id="barcode_palette_7" cx="-100" cy="-100" r="1" fill="#AFAFAF" stroke="#AFAFAF" stroke-width="1"/>
+  <circle id="barcode_palette_8" cx="-100" cy="-100" r="1" fill="#CDCDCD" stroke="#CDCDCD" stroke-width="1"/>
+  <path d="M0 0 L480 0 L480 20 L0 20 Z" fill="#000000"/>
+  <path d="M24.875 39.5 L27.125 39.5 L27.5 39.875 L27.5 160.125 L27.125 160.5 L24.875 160.5 L24.5 160.125 L24.5 39.875 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path d="M28.875 39.5 L31.125 39.5 L31.5 39.875 L31.5 160.125 L31.125 160.5 L28.875 160.5 L28.5 160.125 L28.5 39.875 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path d="M130.875 39.5 L133.125 39.5 L133.5 39.875 L133.5 160.125 L133.125 160.5 L130.875 160.5 L130.5 160.125 L130.5 39.875 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path d="M134.875 39.5 L137.125 39.5 L137.5 39.875 L137.5 160.125 L137.125 160.5 L134.875 160.5 L134.5 160.125 L134.5 39.875 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path d="M236.875 39.5 L239.125 39.5 L239.5 39.875 L239.5 160.125 L239.125 160.5 L236.875 160.5 L236.5 160.125 L236.5 39.875 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path d="M240.875 39.5 L243.125 39.5 L243.5 39.875 L243.5 160.125 L243.125 160.5 L240.875 160.5 L240.5 160.125 L240.5 39.875 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path d="M342.875 39.5 L345.125 39.5 L345.5 39.875 L345.5 160.125 L345.125 160.5 L342.875 160.5 L342.5 160.125 L342.5 39.875 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path d="M346.875 39.5 L349.125 39.5 L349.5 39.875 L349.5 160.125 L349.125 160.5 L346.875 160.5 L346.5 160.125 L346.5 39.875 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path d="M448.875 39.5 L451.125 39.5 L451.5 39.875 L451.5 160.125 L451.125 160.5 L448.875 160.5 L448.5 160.125 L448.5 39.875 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path d="M452.875 39.5 L455.125 39.5 L455.5 39.875 L455.5 160.125 L455.125 160.5 L452.875 160.5 L452.5 160.125 L452.5 39.875 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_0" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_64" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_1" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_65" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_2" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_66" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_3" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_67" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_4" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_68" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_5" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_69" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_6" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_70" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_7" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_71" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_8" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_72" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_9" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_73" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_10" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_74" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_11" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_75" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_12" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_76" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_13" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_77" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_14" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_78" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_15" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_79" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_16" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_80" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_17" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_81" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_18" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_82" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_19" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_83" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_20" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_84" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_21" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_85" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_22" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_86" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_23" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_87" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_24" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_88" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_25" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_89" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_26" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_90" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_27" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_91" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_28" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_92" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_29" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_93" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_30" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_94" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_31" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_95" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_32" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_96" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_33" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_97" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_34" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_98" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_35" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_99" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_36" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_100" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_37" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_101" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_38" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_102" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_39" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_103" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_40" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_104" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_41" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_105" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_42" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_106" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_43" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_107" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_44" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_108" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_45" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_109" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_46" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_110" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_47" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_111" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_48" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_112" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_49" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_113" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_50" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_114" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_51" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_115" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_52" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_116" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_53" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_117" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_54" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_118" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_55" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_119" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_56" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_120" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_57" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_121" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_58" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_122" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_59" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_123" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_60" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_124" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_61" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_125" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_62" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_126" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_63" d="M-0.25 -0.5 L1.25 -0.5 L1.5 -0.25 L1.5 110.25 L1.25 110.5 L-0.25 110.5 L-0.5 110.25 L-0.5 -0.25 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <path id="barcode_node_127" d="M0.125 -0.5 L3.875 -0.5 L4.5 0.125 L4.5 109.875 L3.875 110.5 L0.125 110.5 L-0.5 109.875 L-0.5 0.125 Z" fill="#C6C6C6" stroke="#191919" stroke-width="1"/>
+  <text id="barcode_text_0" transform="matrix(1 0 0 1 640 320)" fill="#CDCDCD" font-family="UniversNextPro-Light, Univers Next Pro, Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="300" font-size="16"></text>
+  <text id="barcode_text_1" transform="matrix(1 0 0 1 640 320)" fill="#CDCDCD" font-family="UniversNextPro-Light, Univers Next Pro, Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="300" font-size="16"></text>
+  <text id="barcode_text_2" transform="matrix(1 0 0 1 640 320)" fill="#CDCDCD" font-family="UniversNextPro-Light, Univers Next Pro, Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="300" font-size="16"></text>
+  <text id="barcode_text_3" transform="matrix(1 0 0 1 640 320)" fill="#CDCDCD" font-family="UniversNextPro-Light, Univers Next Pro, Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="300" font-size="16"></text>
+</g>
