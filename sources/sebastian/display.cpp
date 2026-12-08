@@ -1,4 +1,4 @@
-// Sebastian's page: the engraved oak.
+// Sebastian's page: the engraved tree, glowing like phosphor.
 //
 // Opening the page engraves the tree from the ground up, one scanline at a time.
 // At rest it is the engraving, lit as far up as Cutoff opens the filter and swayed
@@ -25,6 +25,13 @@ inline i32 sine(i32 turn) {
     x &= 511;                           // half turn
     const i32 y = (x * (512 - x)) >> 6; // 0..1024 peak at 256
     return s * y;
+}
+
+// A small hash: the same shimmer for the same piece and moment.
+inline u32 hash(u32 a, u32 b) {
+    u32 h = a * 0x9E3779B1u ^ (b + 0x7F4A7C15u) * 0x85EBCA77u;
+    h ^= h >> 15; h *= 0x2C1B3C6Du; h ^= h >> 13;
+    return h;
 }
 
 // Captions in real units.
@@ -117,13 +124,19 @@ inline void display(DisplayState& state, const Input& input, Frame& frame) {
     const i32 beat = 1024 + (sine(state.time) >> 3);                 // the ears beat a little
     const i32 split = still ? 0 : ((((input.slots[4] >> 21) * 22 * state.glow) >> 10) * beat) >> 10;   // Q10 px, up to 22
     const i32 wobble = ((input.slots[5] >> 21) * 3);     // drift: Q10 px of sway at the crown, up to 3
+    // the phosphor: each line shivers sideways, a new step every 62 ms, a quarter
+    // pixel at rest and up to one and a quarter while a note plays; now and then the
+    // whole screen dips a step, as an old tube does
+    const u32 tick = static_cast<u32>(state.time) >> 6;
+    const i32 shiver = still ? 0 : 256 + state.glow;                 // Q10 px
+    const i32 flicker = still ? 0 : (hash(tick, 7) & 15) == 0 ? -1 : 0;
     for (u32 k = 0; k < SEB_TREE_PIECES; ++k) {
         const u32 node = SEB_TREE_FIRST_NODE + k;
         const i32 y = seb_piece_y[k];
         const i32 h = (SEB_TREE_GROUND - y) * 1024 / SPAN;   // 0 at the ground, 1024 at the crown
         if (SEB_TREE_GROUND - y > engraved) { hide(frame, node); continue; }
         const u32 group = seb_piece_group[k];
-        if (group != SEB_OAK) {
+        if (group != SEB_OAK && group != SEB_HALO) {
             // the owl and the mark stay put; the owl's eyes light with the notes
             i32 tone = group == SEB_WORDS ? 12 : group == SEB_OWL ? 10 : 8 + ((7 * state.glow) >> 10);
             if (!still && engraved - (SEB_TREE_GROUND - y) < 6) tone += 2;
@@ -131,23 +144,28 @@ inline void display(DisplayState& state, const Input& input, Frame& frame) {
             continue;
         }
         // brightness: lit up to the cutoff, fading above it
-        i32 shade = 13;
+        i32 shade = 14;
         const i32 lit = cutoff + (cutoff >> 3) + 60;
-        if (h > lit) shade = 13 - ((h - lit) >> 5);
-        if (shade < 4) shade = 4;
+        if (h > lit) shade = 14 - ((h - lit) >> 5);
+        if (shade < 5) shade = 5;
         // the band of light climbing while a note plays
         if (state.glow && !still) {
             const i32 d = h - state.light; const i32 ad = d < 0 ? -d : d;
-            if (ad < 200) shade += ((200 - ad) * 3 * state.glow) / (200 * 1024 / 1024) >> 10;
+            if (ad < 200) shade += ((200 - ad) * 3 * state.glow) / 200 >> 10;
         }
         // the freshly engraved row flares, then settles
         const i32 age = engraved - (SEB_TREE_GROUND - y);
         if (!still && age < 6) shade += 2;
-        shade = clamp(shade, 0, 15);
+        // the halo: a dim glow between the lines, brighter while a note plays
+        if (group == SEB_HALO) shade = ((shade - 6) >> 2) + ((3 * state.glow) >> 10);
+        shade = clamp(shade + flicker, 0, 15);
         // the two ears: even rows left, odd rows right
         const i32 row = (y - SEB_TREE_TOP) >> 1;
         i32 dx = (row & 1) ? split : -split;
-        if (!still) dx += (sine((state.time >> 1) + y * 9) * wobble >> 10) * h * h >> 20;
+        if (!still) {
+            dx += (sine((state.time >> 1) + y * 9) * wobble >> 10) * h * h >> 20;
+            dx += ((static_cast<i32>(hash(k, tick) & 1023) - 512) * shiver) >> 9;
+        }
         place(frame, node, seb_piece_x[k] * unit + dx, y * unit, unit, static_cast<u32>(shade), fill_and_stroke);
     }
     if (engraved > 4) place(frame, SEB_GROUND_NODE, 240 * unit, (SEB_TREE_GROUND + 1) * unit, unit, 10, fill_and_stroke);

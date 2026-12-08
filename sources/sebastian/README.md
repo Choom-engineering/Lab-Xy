@@ -19,8 +19,9 @@ Env Amt, Osc 2. Shift row: Super, Shape 2, Tune 2, Ring / XMod, F Attack,
 F Decay, Drive. The twenty factory sounds come from the plugin's own list
 (`tools/plugin/presets.txt`), converted by `tools/definition.py`.
 
-**The screen.** An engraved oak, cut into scanlines (`tools/tree.py`), standing
-alone. (An owl and an OFF WORLD badge for its sides are kept in
+**The screen.** An engraved tree with a broad, dense crown, cut into scanlines
+(`tools/tree.py`), glowing like phosphor in greys: a dim halo between its lines,
+each line shivering a little, an old tube's flicker now and then. (An owl and an OFF WORLD badge for its sides are kept in
 `tools/build_assets.py` behind `SIDE_MARKS`, off.)
 Opening the page engraves it from the ground up; Cutoff lights it, Drift sways
 its crown; while a note plays a band of light climbs it and it splits into two
@@ -35,9 +36,11 @@ python tools/definition.py     # definition.json
 ```
 
 **Status.** Host tests pass (`python ../open-xy/sdk.py test --machine .`). The
-host CPU estimate is about 32,000 Blackfin instructions per voice block at the
-heaviest setting (Super, morph and both ears on), above the 15,000 aim: it
-needs measuring on an OP-XY, and lightening, before a catalog submission.
+host CPU estimate is about 13,000 to 15,000 Blackfin instructions per voice block
+at the heaviest setting (it varies between runs), under the 15,000 aim. Both
+ears' ladders run side by side in one loop, with the mix folded in, and the
+oscillators skip cross-modulation when XMod is off. It still needs the hardware
+measurement before a catalog submission.
 
 ## Develop (from the SDK template)
 

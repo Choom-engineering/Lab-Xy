@@ -5,5 +5,5 @@
   "sharedBytes": 0,
   "outputPeakQ31": 268435456,
   "stereoOutput": 1,
-  "display": {"stateBytes": 52, "stateAlignment": 4, "paths": 0, "points": 0, "nodes": 105, "texts": 16, "palette": 16}
+  "display": {"stateBytes": 52, "stateAlignment": 4, "paths": 0, "points": 0, "nodes": 209, "texts": 16, "palette": 16}
 }

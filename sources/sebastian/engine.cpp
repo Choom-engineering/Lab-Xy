@@ -18,7 +18,11 @@ namespace sebastian {
 namespace {
 
 using opxy::q31::multiply;
-using opxy::q31::shift_left;
+
+// The Q31 product from the full product's top word: a * b / 2^31 with its last bit
+// cleared. On the device the full product is one instruction and its top word a
+// register, so this is a multiply and a shift; the ladder runs on it.
+inline i32 mul(i32 a, i32 b) { return static_cast<i32>(opxy::q31::wide(a, b) >> 32) << 1; }
 
 const u32 SAMPLE_RATE = 44100;
 const i32 SUSTAIN = 0x33333333;          // filter envelope sustain, 0.4
@@ -88,10 +92,11 @@ inline i32 read(const opxy::i16* t, u32 phase) {
 
 inline u32 xorshift(u32& s) { s ^= s << 13; s ^= s >> 17; s ^= s << 5; return s; }
 
-// A gentle limiter for the ladder's input: straight to 0.1875, then a quarter slope to 0.25.
-// Every pole then stays within +-0.25, so no difference inside the ladder can overflow.
+// A gentle limiter for the ladder's input, at half scale: straight to 0.1875, then a
+// quarter slope to 0.25 (in the half-scale input: 0.09375 and 0.125). Every pole then
+// stays within +-0.25, so no difference inside the ladder can overflow.
 inline i32 soft(i32 x) {
-    const i32 knee = 0x18000000, top = 0x20000000;
+    const i32 knee = 0x0C000000, top = 0x10000000;
     if (x > knee) { x = knee + ((x - knee) >> 2); return x > top ? top : x; }
     if (x < -knee) { x = -knee + ((x + knee) >> 2); return x < -top ? -top : x; }
     return x;
@@ -108,8 +113,6 @@ struct Block {
     i32 ring;           // Q15
     i32 xmod;           // Q31, already squared
     i32 drive;          // Q12 gain - 1, up to 3
-    i32 g;              // ladder coefficient, Q31
-    i32 k;              // resonance feedback / 4, Q31
 };
 
 // The ear renders in passes over the block, each a plain loop with no
@@ -128,72 +131,111 @@ void pass_noise(i32* d2, u32& noise) {
     noise = s;
 }
 // DDS1, its phase bent by DDS2's previous sample; pm[] keeps the bends for the copies.
-__attribute__((noinline))
+// Without XMod (BEND false) there are no bends and pm[] is left alone.
+template <bool BEND> __attribute__((noinline))
 void pass_osc1(i32* d1, u32* pm, const i32* d2, i32 last2, const opxy::i16* t, u32& phase, u32 inc, i32 xmod) {
     u32 p = phase;
     i32 prev = last2;
     for (unsigned i = 0; i != opxy::block_frames; ++i) {
-        const u32 bend = static_cast<u32>(multiply(prev << 16, xmod));
-        pm[i] = bend;
+        u32 bend = 0;
+        if (BEND) { bend = static_cast<u32>(mul(prev << 16, xmod)); pm[i] = bend; prev = d2[i]; }
         d1[i] = read(t, p + bend);
-        prev = d2[i];
         p += inc;
     }
     phase = p;
 }
-__attribute__((noinline))
+template <bool BEND> __attribute__((noinline))
 void pass_morph(i32* d1, const u32* pm, const opxy::i16* t, u32 phase, u32 inc, i32 morph) {
     u32 p = phase;
     for (unsigned i = 0; i != opxy::block_frames; ++i) {
-        const i32 b = read(t, p + pm[i]);
+        const i32 b = read(t, p + (BEND ? pm[i] : 0));
         d1[i] += ((b - d1[i]) * morph) >> 15;
         p += inc;
     }
 }
 // The two Super copies: nearest-sample reads, the detuned pair hides it.
-__attribute__((noinline))
+template <bool BEND> __attribute__((noinline))
 void pass_super(i32* d1, const u32* pm, const opxy::i16* t, u32& up, u32& down, u32 inc_up, u32 inc_down) {
     u32 pu = up, pd = down;
     for (unsigned i = 0; i != opxy::block_frames; ++i) {
-        const i32 side = t[(pu + pm[i]) >> 23] + t[(pd + pm[i]) >> 23];
+        const u32 bend = BEND ? pm[i] : 0;
+        const i32 side = t[(pu + bend) >> 23] + t[(pd + bend) >> 23];
         d1[i] = ((d1[i] + ((side * 23) >> 5)) * 13) >> 5;
         pu += inc_up; pd += inc_down;
     }
     up = pu; down = pd;
 }
-__attribute__((noinline))
-void pass_ladder(Ear& e, const i32* d1, const i32* d2, const Block& B, opxy::Output out) {
-    i32 s0 = e.stage[0], s1 = e.stage[1], s2 = e.stage[2], s3 = e.stage[3];
-    const i32 g = B.g, k = B.k, level2 = B.level2, ring = B.ring, drive = B.drive;
-    for (unsigned i = 0; i != opxy::block_frames; ++i) {
-        const i32 a = d1[i], b = d2[i];
+// The mix of DDS1, DDS2 and their ring product, driven and clamped, as the ladder's
+// half-scale input.
+struct Mix {
+    i32 level2, ring, drive;
+    explicit Mix(const Block& B) : level2(B.level2), ring(B.ring), drive(B.drive) {}
+    inline i32 operator()(i32 a, i32 b) const {
         i32 mix = ((a * 26214) >> 15) + ((b * level2) >> 15) + ((((a * b) >> 15) * ring) >> 15);
         mix += (mix * drive) >> 12;
         if (__builtin_expect(mix > 131071, 0)) mix = 131071;
         if (__builtin_expect(mix < -131071, 0)) mix = -131071;
-        // the input minus the resonance, limited, then four poles
-        const i32 x = soft(opxy::q31::subtract(mix << 13, shift_left(multiply(s3, k), 2)));
-        s0 += multiply(g, x - s0);
-        s1 += multiply(g, s0 - s1);
-        s2 += multiply(g, s1 - s2);
-        s3 += multiply(g, s2 - s3);
-        out[2 * i] = s3 >> 1;
+        return mix << 12;
     }
-    e.stage[0] = s0; e.stage[1] = s1; e.stage[2] = s2; e.stage[3] = s3;
+};
+
+// One ladder step: the input minus the resonance, limited, then four poles.
+// At half scale the difference stays within +-0.75 and needs no saturation.
+struct Ladder {
+    i32 s0, s1, s2, s3;
+    i32 g, k;
+    inline i32 step(i32 in) {
+        const i32 x = soft(in - (mul(s3, k) << 1)) << 1;
+        s0 += mul(g, x - s0);
+        s1 += mul(g, s0 - s1);
+        s2 += mul(g, s1 - s2);
+        s3 += mul(g, s2 - s3);
+        return s3 >> 1;
+    }
+    void load(const Ear& e, i32 gain, i32 res) { s0 = e.stage[0]; s1 = e.stage[1]; s2 = e.stage[2]; s3 = e.stage[3]; g = gain; k = res; }
+    void store(Ear& e) const { e.stage[0] = s0; e.stage[1] = s1; e.stage[2] = s2; e.stage[3] = s3; }
+};
+
+// Both ears mixed and through their ladders in one loop: two independent chains side by side.
+__attribute__((noinline))
+void pass_ladder2(Ear& l, Ear& r, const i32 (*d)[opxy::block_frames], const Mix& ml, const Mix& mr,
+                  i32 g_l, i32 g_r, i32 k, opxy::Output out) {
+    Ladder L, R;
+    L.load(l, g_l, k); R.load(r, g_r, k);
+    for (unsigned i = 0; i != opxy::block_frames; ++i) {
+        out[2 * i] = L.step(ml(d[0][i], d[1][i]));
+        out[2 * i + 1] = R.step(mr(d[2][i], d[3][i]));
+    }
+    L.store(l); R.store(r);
+}
+// One ear, heard in both.
+__attribute__((noinline))
+void pass_ladder1(Ear& e, const i32 (*d)[opxy::block_frames], const Mix& m, i32 g, i32 k, opxy::Output out) {
+    Ladder L;
+    L.load(e, g, k);
+    for (unsigned i = 0; i != opxy::block_frames; ++i) out[2 * i] = out[2 * i + 1] = L.step(m(d[0][i], d[1][i]));
+    L.store(e);
 }
 
-void render_ear(Ear& e, const Block& B, u32& noise, opxy::Output out) {
-    i32 d1[opxy::block_frames], d2[opxy::block_frames];
+// The oscillators of one ear: DDS1 into d1, DDS2 into d2.
+void render_ear(Ear& e, const Block& B, u32& noise, i32* d1, i32* d2) {
     u32 pm[opxy::block_frames];
     if (B.shape2 == 3) pass_noise(d2, noise);
     else pass_osc2(d2, B.osc2, e.phase2, B.inc2);
     const u32 start = e.phase1;
-    pass_osc1(d1, pm, d2, e.last2, B.a, e.phase1, B.inc1, B.xmod);
+    const bool bend = B.xmod != 0;
+    if (bend) pass_osc1<true>(d1, pm, d2, e.last2, B.a, e.phase1, B.inc1, B.xmod);
+    else pass_osc1<false>(d1, pm, d2, e.last2, B.a, e.phase1, B.inc1, 0);
     e.last2 = d2[opxy::block_frames - 1];
-    if (B.morph) pass_morph(d1, pm, B.b, start, B.inc1, B.morph);
-    if (B.super_on) pass_super(d1, pm, B.side_a, e.side_up, e.side_down, B.inc_up, B.inc_down);
+    if (B.morph) {
+        if (bend) pass_morph<true>(d1, pm, B.b, start, B.inc1, B.morph);
+        else pass_morph<false>(d1, pm, B.b, start, B.inc1, B.morph);
+    }
+    if (B.super_on) {
+        if (bend) pass_super<true>(d1, pm, B.side_a, e.side_up, e.side_down, B.inc_up, B.inc_down);
+        else pass_super<false>(d1, pm, B.side_a, e.side_up, e.side_down, B.inc_up, B.inc_down);
+    }
     else { e.side_up += B.inc_up << 6; e.side_down += B.inc_down << 6; }
-    pass_ladder(e, d1, d2, B, out);
 }
 
 // Blocks a stage of this control's time lasts: 1 ms .. 10 s, exponential.
@@ -256,6 +298,9 @@ inline void render(Voice& voice, Shared&, u32, opxy::Output output,
 
     // Binaural at 0 is the plugin's single engine: one ear, heard in both.
     const u32 ears = p[4] > 0x00800000 ? 2 : 1;
+    i32 d[4][opxy::block_frames];        // per ear: DDS1, DDS2
+    i32 g[2];
+    Block blocks[2];
     for (u32 n = 0; n < ears; ++n) {
         Ear& e = voice.ear[n];
         const i32 sign = ears == 1 ? 0 : n ? 1 : -1;
@@ -265,7 +310,7 @@ inline void render(Voice& voice, Shared&, u32, opxy::Output output,
         const i32 wander = multiply((e.drift >> 1) + (e.drift_offset >> 3), 20 * 256);   // cents Q8
         const i32 scale = 0x26666666 + multiply(drift_amt, 0x59999999);                // 0.3 .. 1.0
         const i32 cents = multiply(wander, scale) + sign * detune_q8;
-        Block B;
+        Block& B = blocks[n];
         B.inc1 = detune(inc, cents);
         B.a = table(wave, B.inc1);
         B.b = table((wave + 1) % SEB_WAVES, B.inc1);
@@ -291,12 +336,11 @@ inline void render(Voice& voice, Shared&, u32, opxy::Output output,
         const u32 idx = static_cast<u32>(o) >> 12;
         const i32 frac = (o & 0xfff) << 19;
         const i32 g0 = seb_cutoff[idx], g1 = seb_cutoff[idx + 1];
-        B.g = g0 + multiply(g1 - g0, frac);
-        B.k = k;
-        render_ear(e, B, voice.noise, output + n);
+        g[n] = g0 + multiply(g1 - g0, frac);
+        render_ear(e, B, voice.noise, d[2 * n], d[2 * n + 1]);
     }
-    if (ears == 1)
-        for (unsigned i = 0; i != opxy::block_frames; ++i) output[2 * i + 1] = output[2 * i];
+    if (ears == 2) pass_ladder2(voice.ear[0], voice.ear[1], d, Mix(blocks[0]), Mix(blocks[1]), g[0], g[1], k, output);
+    else pass_ladder1(voice.ear[0], d, Mix(blocks[0]), g[0], k, output);
 }
 
 } // namespace sebastian
