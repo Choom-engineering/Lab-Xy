@@ -86,7 +86,9 @@ inline void display(DisplayState& state, const Input& input, Frame& frame) {
     {   // env amt: -100..100
         const i32 v = ((input.slots[6] >> 15) * 200 >> 16) - 100;
         char b[8]; u32 at = 0; u32 a = static_cast<u32>(v < 0 ? -v : v);
-        if (v < 0) b[at++] = '-'; if (a >= 100) b[at++] = '1'; if (a >= 10) b[at++] = char('0' + a / 10 % 10);
+        if (v < 0) b[at++] = '-';
+        if (a >= 100) b[at++] = '1';
+        if (a >= 10) b[at++] = char('0' + a / 10 % 10);
         b[at++] = char('0' + a % 10); b[at] = 0; copy(values[6], header_capacity, b);
     }
     const ShiftRow& row = shift_row(input);
@@ -97,7 +99,8 @@ inline void display(DisplayState& state, const Input& input, Frame& frame) {
         const i32 s = static_cast<i32>(pick(row.values[2], 49)) - 24;
         char b[8]; u32 at = 0; const u32 a = static_cast<u32>(s < 0 ? -s : s);
         b[at++] = s < 0 ? '-' : s > 0 ? '+' : ' ';
-        if (a >= 10) b[at++] = char('0' + a / 10); b[at++] = char('0' + a % 10); b[at] = 0;
+        if (a >= 10) b[at++] = char('0' + a / 10);
+        b[at++] = char('0' + a % 10); b[at] = 0;
         copy(shift_values[2], header_capacity, s ? b : "0");
     }
     caption_time(shift_values[5], row.values[5]);

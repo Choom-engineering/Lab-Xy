@@ -31,7 +31,18 @@ const i32 CUTOFF_OCTAVES = 643149;       // log2(18000 / 20) in Q16: the Cutoff 
 const i32 SUPER_CENTS_Q8 = 30 * 256;     // Super: copies up to 30 cents either side
 const i32 CENT_Q31 = 1240795;            // 2^(1/1200) - 1
 
-inline u32 clz(u32 v) { return v ? static_cast<u32>(__builtin_clz(v)) : 32; }
+// Leading zeros by binary search: __builtin_clz would call a libgcc helper the
+// firmware module doesn't have.
+inline u32 clz(u32 v) {
+    if (!v) return 32;
+    u32 n = 0;
+    if (!(v & 0xffff0000u)) { n += 16; v <<= 16; }
+    if (!(v & 0xff000000u)) { n += 8; v <<= 8; }
+    if (!(v & 0xf0000000u)) { n += 4; v <<= 4; }
+    if (!(v & 0xc0000000u)) { n += 2; v <<= 2; }
+    if (!(v & 0x80000000u)) { n += 1; }
+    return n;
+}
 
 // A control's enum choice, as stock quantizes it.
 inline u32 choice(i32 word, u32 count) {
