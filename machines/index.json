@@ -88,61 +88,13 @@
   "license": "MIT License"
  },
  {
-  "id": "babel",
-  "kind": "synth",
-  "name": "Babel",
-  "description": "A speaking machine: each note says a word at its pitch, or babbles invented tongues, in a sixties computer, toy or deep voice.",
-  "maintainer": "LAB_XY",
-  "repository": "",
-  "tag": "local",
-  "keywords": [
-   "speech",
-   "voice",
-   "words",
-   "robot",
-   "talk",
-   "babble",
-   "vocal",
-   "parole",
-   "voix",
-   "mots"
-  ],
-  "params": [
-   "Words",
-   "Word",
-   "Voice",
-   "Speed",
-   "Melody",
-   "Size",
-   "Grit",
-   "Breath"
-  ],
-  "presets": [
-   "init",
-   "Mainframe",
-   "Spell",
-   "Deep Space",
-   "Countdown",
-   "Low Tongue",
-   "Babel",
-   "Whisper",
-   "Robots",
-   "Arpanet",
-   "Star Chant",
-   "Syllabes",
-   "Mission Log",
-   "Robot Choir"
-  ],
-  "license": "MIT License"
- },
- {
   "id": "bend",
   "kind": "synth",
   "name": "Bend",
   "description": "Phase distortion after the Casio CZ: two lines read a cosine through bent phase maps, from sine to saw, pulse and resonant sweeps.",
   "maintainer": "mmockett",
   "repository": "https://github.com/mmockett/OP-XY-Hexagon",
-  "tag": "v1.8.0",
+  "tag": "v1.7.0",
   "keywords": [
    "emulation",
    "lofi"
@@ -219,7 +171,7 @@
   "description": "Breathing additive pads: 24 sine partials shaped by tilt, shape, stretch and a sung vowel, drifting, beating in detuned pairs and blurring into breath.",
   "maintainer": "mmockett",
   "repository": "https://github.com/mmockett/OP-XY-Hexagon",
-  "tag": "v1.8.0",
+  "tag": "v1.7.1",
   "keywords": [
    "additive",
    "pad",
@@ -283,7 +235,7 @@
   "description": "A struck chain of sites in a magnetic field: its energies (Hofstadter's butterfly) ring as partials, in q clusters at flux p/q.",
   "maintainer": "mmockett",
   "repository": "https://github.com/mmockett/OP-XY-Nonagon",
-  "tag": "v0.10.0",
+  "tag": "v0.9.0",
   "keywords": [
    "experimental",
    "physical",
@@ -406,7 +358,7 @@
   "description": "The hot chocolate effect: each note stirs bubbles into the drink and a spoon taps the mug, each tap ringing higher as the bubbles rise out.",
   "maintainer": "mmockett",
   "repository": "https://github.com/mmockett/OP-XY-Nonagon",
-  "tag": "v0.10.0",
+  "tag": "v0.9.0",
   "keywords": [
    "physical",
    "experimental",
@@ -441,7 +393,7 @@
   "description": "Euler's disks spun on a mirror: each note's whirr rises along a finite-time power law through its ring, then stops dead.",
   "maintainer": "mmockett",
   "repository": "https://github.com/mmockett/OP-XY-Nonagon",
-  "tag": "v0.9.2",
+  "tag": "v0.9.0",
   "keywords": [
    "physical",
    "experimental",
@@ -566,7 +518,7 @@
   "description": "A drop on a hot skillet: past the Leidenfrost point it floats as a star and beats at the key, stepping down its lobes as it evaporates.",
   "maintainer": "mmockett",
   "repository": "https://github.com/mmockett/OP-XY-Nonagon",
-  "tag": "v0.10.0",
+  "tag": "v0.9.0",
   "keywords": [
    "experimental",
    "physical"
@@ -600,7 +552,7 @@
   "description": "A soul 45 on a portable record player as a drum kit: every key a hit from the break, played by the player's speed, needle, arm and dust brush.",
   "maintainer": "mmockett",
   "repository": "https://github.com/mmockett/OP-XY-Trigon",
-  "tag": "v1.1.3",
+  "tag": "v1.1.0",
   "keywords": [
    "percussion",
    "lofi",
@@ -626,7 +578,7 @@
   "description": "An old upright piano prepared as Cage prepared his, with bolts, screws, rubber and paper between the strings, played as a drum kit.",
   "maintainer": "mmockett",
   "repository": "https://github.com/mmockett/OP-XY-Trigon",
-  "tag": "v1.1.3",
+  "tag": "v1.1.0",
   "keywords": [
    "physical",
    "percussion",
@@ -652,7 +604,7 @@
   "description": "A Fermi-Pasta-Ulam-Tsingou chain per note: its modes' energies are the partials. Low energy is a pure tone, middle breathes and returns, high thermalizes.",
   "maintainer": "mmockett",
   "repository": "https://github.com/mmockett/OP-XY-Nonagon",
-  "tag": "v0.10.0",
+  "tag": "v0.9.1",
   "keywords": [
    "physical",
    "experimental",
@@ -687,7 +639,7 @@
   "description": "A drum kit drawn on film: each key a shape inked on a 16 mm soundtrack and played through a projector's sound head.",
   "maintainer": "mmockett",
   "repository": "https://github.com/mmockett/OP-XY-Trigon",
-  "tag": "v1.1.3",
+  "tag": "v1.1.0",
   "keywords": [
    "percussion",
    "experimental",
@@ -704,57 +656,6 @@
    "CTRL 8"
   ],
   "presets": [],
-  "license": "MIT License"
- },
- {
-  "id": "flux",
-  "kind": "synth",
-  "name": "Flux",
-  "description": "Additive resynthesis with FM, spatialized by a vector field: ten modules from tines and reeds to bells, glass and pads.",
-  "maintainer": "LAB_XY",
-  "repository": "",
-  "tag": "local",
-  "keywords": [
-   "additive",
-   "fm",
-   "piano",
-   "electric piano",
-   "rhodes",
-   "bell",
-   "glass",
-   "marimba",
-   "stereo",
-   "spatial",
-   "resynthesis",
-   "piano électrique",
-   "cloche"
-  ],
-  "params": [
-   "Module",
-   "Tone",
-   "FM",
-   "Decay",
-   "Stretch",
-   "Field",
-   "Flow",
-   "Hammer"
-  ],
-  "presets": [
-   "init",
-   "Suitcase",
-   "Barking Tine",
-   "Wurly",
-   "FM Piano 80",
-   "Crystal",
-   "Marimba",
-   "Cathedral",
-   "Harp",
-   "Thumb",
-   "Pan",
-   "Aura",
-   "Vortex",
-   "Broken Glass"
-  ],
   "license": "MIT License"
  },
  {
@@ -840,7 +741,7 @@
   "description": "A resonator choir: breath and a soft bow through tuned bodies (vox, string, pipe, glass) whose held notes ring sympathetically into each other.",
   "maintainer": "mmockett",
   "repository": "https://github.com/mmockett/OP-XY-Hexagon",
-  "tag": "v1.8.0",
+  "tag": "v1.7.0",
   "keywords": [
    "physical",
    "vocal",
@@ -922,7 +823,7 @@
   "description": "Each note flies past you at a Mach number you choose. Below Mach 1 a Doppler glide; above it, silence, a boom, then the sound forwards and backwards at once.",
   "maintainer": "mmockett",
   "repository": "https://github.com/mmockett/OP-XY-Nonagon",
-  "tag": "v0.10.0",
+  "tag": "v0.9.0",
   "keywords": [
    "experimental",
    "physical"
@@ -1066,7 +967,7 @@
   "description": "The Machinedrum's KIT machines as a drum kit: each key picks its own machine and keeps its own controls.",
   "maintainer": "mmockett",
   "repository": "https://github.com/mmockett/OP-XY-MNMD",
-  "tag": "v1.3.6",
+  "tag": "v1.3.1",
   "keywords": [
    "emulation",
    "percussion"
@@ -1123,7 +1024,7 @@
   "description": "The Monomachine's FM+DYN, fitted to the original: M1 with pitch and depth envelopes, M2 with its decay and feedback.",
   "maintainer": "mmockett",
   "repository": "https://github.com/mmockett/OP-XY-MNMD",
-  "tag": "v1.3.5",
+  "tag": "v1.3.1",
   "keywords": [
    "emulation",
    "fm"
@@ -1153,7 +1054,7 @@
   "description": "The Monomachine's SWAVE-ENS: a four-voice chord of saws or pulses with chorus, fitted to the original.",
   "maintainer": "mmockett",
   "repository": "https://github.com/mmockett/OP-XY-MNMD",
-  "tag": "v1.3.5",
+  "tag": "v1.3.0",
   "keywords": [
    "emulation",
    "analog",
@@ -1215,7 +1116,7 @@
   "description": "The Monomachine's FM+PAR, fitted to the original: three modulators into one carrier, each with its own depth or decay.",
   "maintainer": "mmockett",
   "repository": "https://github.com/mmockett/OP-XY-MNMD",
-  "tag": "v1.3.5",
+  "tag": "v1.3.1",
   "keywords": [
    "emulation",
    "fm"
@@ -1245,7 +1146,7 @@
   "description": "The Monomachine's SWAVE-PULSE: detuned pulses with a sweeping width and sub-octaves, fitted to the original.",
   "maintainer": "mmockett",
   "repository": "https://github.com/mmockett/OP-XY-MNMD",
-  "tag": "v1.3.5",
+  "tag": "v1.3.1",
   "keywords": [
    "emulation",
    "analog",
@@ -1277,7 +1178,7 @@
   "description": "The Monomachine's SWAVE-SAW: a stack of detuned saws with sub-octaves, fitted to the original.",
   "maintainer": "mmockett",
   "repository": "https://github.com/mmockett/OP-XY-MNMD",
-  "tag": "v1.3.5",
+  "tag": "v1.3.1",
   "keywords": [
    "emulation",
    "analog",
@@ -1308,7 +1209,7 @@
   "description": "The Monomachine's SID-6581: triangle, saw, pulse, mixed and noise, with a pulse-width sweep, ring and sync, fitted to the original.",
   "maintainer": "mmockett",
   "repository": "https://github.com/mmockett/OP-XY-MNMD",
-  "tag": "v1.3.5",
+  "tag": "v1.3.1",
   "keywords": [
    "emulation",
    "lofi"
@@ -1341,7 +1242,7 @@
   "description": "The Monomachine's GND-SIN: a pure sine at the played key, fitted to the original.",
   "maintainer": "mmockett",
   "repository": "https://github.com/mmockett/OP-XY-MNMD",
-  "tag": "v1.3.5",
+  "tag": "v1.3.1",
   "keywords": [
    "emulation"
   ],
@@ -1360,7 +1261,7 @@
   "description": "The Monomachine's FM+STAT, fitted to the original: two modulators into one carrier, M1 with its decay and feedback.",
   "maintainer": "mmockett",
   "repository": "https://github.com/mmockett/OP-XY-MNMD",
-  "tag": "v1.3.5",
+  "tag": "v1.3.1",
   "keywords": [
    "emulation",
    "fm"
@@ -1425,7 +1326,7 @@
   "description": "A west-coast complex oscillator: an FM'd sine through a wavefolder into a vactrol lowpass gate that pings, holds and glows.",
   "maintainer": "mmockett",
   "repository": "https://github.com/mmockett/OP-XY-Hexagon",
-  "tag": "v1.7.3",
+  "tag": "v1.7.0",
   "keywords": [
    "emulation",
    "fm",
@@ -1451,51 +1352,6 @@
    "Lantern",
    "Dusk",
    "Wingbeat"
-  ],
-  "license": "MIT License"
- },
- {
-  "id": "neonrain",
-  "kind": "synth",
-  "name": "Neon Rain",
-  "description": "A lush poly pad and lead: swelling brass and a vocoder-style choir through a stereo ensemble, with late vibrato.",
-  "maintainer": "LAB_XY",
-  "repository": "",
-  "tag": "local",
-  "keywords": [
-   "pad",
-   "brass",
-   "choir",
-   "vocoder",
-   "strings",
-   "ensemble",
-   "chorus",
-   "poly",
-   "lead",
-   "vintage",
-   "nappe",
-   "cuivres",
-   "choeur"
-  ],
-  "params": [
-   "Voice",
-   "Vowel",
-   "Bright",
-   "Swell",
-   "Ensemble",
-   "Vibrato",
-   "Drift",
-   "Air"
-  ],
-  "presets": [
-   "init",
-   "Haze Brass",
-   "Human Voice",
-   "Midnight Choir",
-   "Sodium Glow",
-   "Rain on Glass",
-   "Long Swell",
-   "Night Lead"
   ],
   "license": "MIT License"
  },
@@ -1597,7 +1453,7 @@
   "description": "A vector synth: four vintage digital waves at a diamond's corners, mixed by a point that orbits a centre, through an old DAC's grit.",
   "maintainer": "mmockett",
   "repository": "https://github.com/mmockett/OP-XY-Hexagon",
-  "tag": "v1.7.2",
+  "tag": "v1.7.0",
   "keywords": [
    "emulation",
    "lofi",
@@ -1694,7 +1550,7 @@
   "description": "A bowed plate covered in sand: grains rattle on its moving areas, then settle into the figure's nodal lines, leaving a glassy tone.",
   "maintainer": "mmockett",
   "repository": "https://github.com/mmockett/OP-XY-Nonagon",
-  "tag": "v0.10.0",
+  "tag": "v0.9.0",
   "keywords": [
    "physical",
    "experimental",
@@ -1877,7 +1733,7 @@
   "description": "Trap 808 bass and kick: mono glide presets, punch transients, hard band-limited drive, wide tone and boost, with a reactive Vader mask.",
   "maintainer": "kristapskristaps",
   "repository": "https://github.com/kristapskristaps/xy-machines",
-  "tag": "vader-v1.2.0",
+  "tag": "vader-v1.1.0",
   "keywords": [
    "bass",
    "percussion"
@@ -1933,7 +1789,7 @@
   "description": "Analogue-style pads heard through one worn, shared tape: detuned morphing oscillators that drift, with wow, flutter, sag and age.",
   "maintainer": "mmockett",
   "repository": "https://github.com/mmockett/OP-XY-Hexagon",
-  "tag": "v1.8.0",
+  "tag": "v1.7.0",
   "keywords": [
    "analog",
    "pad",
@@ -2071,419 +1927,6 @@
   "presets": [
    "Init"
   ],
-  "license": "MIT License"
- },
- {
-  "id": "nexus",
-  "kind": "synth",
-  "name": "NEXUS",
-  "description": "A two-layer polysynth after the CS-80: brass that blooms and bites, two resonant filters a layer, a sine, ring modulation and the CS-80's stereo chorus.",
-  "maintainer": "mmockett",
-  "repository": "https://github.com/mmockett/OP-XY-Nexus",
-  "tag": "v1.0.0",
-  "keywords": [
-   "analog",
-   "pad",
-   "emulation",
-   "bell",
-   "bass"
-  ],
-  "params": [
-   "Shape",
-   "Detune",
-   "Bright",
-   "Reso",
-   "Chorus",
-   "Ring",
-   "Swell",
-   "Bite"
-  ],
-  "presets": [
-   "Tyrell",
-   "Afterglow",
-   "Long Strings",
-   "Glass Choir",
-   "Toy Bells",
-   "Sixteen Feet",
-   "Searchlight",
-   "Neon Rain",
-   "Sodium Haze",
-   "High Rise",
-   "Vowels",
-   "Ember",
-   "Vapor Choir",
-   "Ice Tower",
-   "Undercity",
-   "Blip Brass"
-  ],
-  "license": "MIT License"
- },
- {
-  "id": "thunder",
-  "kind": "drum",
-  "name": "THUNDER",
-  "description": "A theatre thunder sheet as a drum kit: each key plays the one sheet its own way, struck, flicked, snapped, poured on, bowed or shaken.",
-  "maintainer": "mmockett",
-  "repository": "https://github.com/mmockett/OP-XY-Tetragon",
-  "tag": "v1.1.1",
-  "keywords": [
-   "physical",
-   "percussion",
-   "experimental"
-  ],
-  "params": [
-   "CTRL 1",
-   "CTRL 2",
-   "CTRL 3",
-   "CTRL 4",
-   "CTRL 5",
-   "CTRL 6",
-   "CTRL 7",
-   "CTRL 8"
-  ],
-  "presets": [],
-  "license": "MIT License"
- },
- {
-  "id": "curio",
-  "kind": "drum",
-  "name": "CURIO",
-  "description": "A Victorian cabinet of curiosities as a drum kit: sixteen specimens in four drawers, each key its own, with TUNE and VARY.",
-  "maintainer": "mmockett",
-  "repository": "https://github.com/mmockett/OP-XY-Tetragon",
-  "tag": "v1.1.2",
-  "keywords": [
-   "physical",
-   "percussion",
-   "experimental"
-  ],
-  "params": [
-   "CTRL 1",
-   "CTRL 2",
-   "CTRL 3",
-   "CTRL 4",
-   "CTRL 5",
-   "CTRL 6",
-   "CTRL 7",
-   "CTRL 8"
-  ],
-  "presets": [],
-  "license": "MIT License"
- },
- {
-  "id": "syahi",
-  "kind": "drum",
-  "name": "SYAHI",
-  "description": "One struck head, loaded and shaped into any drum: kicks, snares, toms, tabla, bars, metals, bounces and zaps on 24 keys.",
-  "maintainer": "mmockett",
-  "repository": "https://github.com/mmockett/OP-XY-Tetragon",
-  "tag": "v1.1.1",
-  "keywords": [
-   "physical",
-   "percussion",
-   "experimental"
-  ],
-  "params": [
-   "TUNE",
-   "DECAY",
-   "VOICE A",
-   "VOICE B",
-   "FORM",
-   "SPOT",
-   "VOICE C",
-   "VOICE D"
-  ],
-  "presets": [],
-  "license": "MIT License"
- },
- {
-  "id": "galileo",
-  "kind": "drum",
-  "name": "GALILEO",
-  "description": "Galileo's inclined plane as a drum kit: each note rolls a ball down a board of frets onto the key's body, where it bounces to rest.",
-  "maintainer": "mmockett",
-  "repository": "https://github.com/mmockett/OP-XY-Tetragon",
-  "tag": "v1.1.1",
-  "keywords": [
-   "physical",
-   "percussion",
-   "experimental"
-  ],
-  "params": [
-   "BODY 1",
-   "BODY 2",
-   "BODY 3",
-   "BODY 4",
-   "TILT",
-   "FRETS",
-   "BOUNCE",
-   "BALLS"
-  ],
-  "presets": [],
-  "license": "MIT License"
- },
- {
-  "id": "tesla",
-  "kind": "synth",
-  "name": "Tesla",
-  "description": "Inspired and improved from the OP-1 Voltage engine. Built in crush and spread for easy sound design and a build in lfo for electric buzz",
-  "maintainer": "lowlevelgamedev",
-  "repository": "https://github.com/meemknight/OPXY-Tesla",
-  "tag": "v1.0.0",
-  "keywords": [
-   "emulation",
-   "analog",
-   "lofi",
-   "modulation",
-   "noise"
-  ],
-  "params": [
-   "Ampere",
-   "Ground",
-   "Filter",
-   "Detune",
-   "Crush",
-   "Spread",
-   "LFO Rate",
-   "LFO Amt"
-  ],
-  "presets": [
-   "Clean",
-   "Arc",
-   "Shortwave",
-   "Rain",
-   "Saw Stack",
-   "Square Arc"
-  ],
-  "license": "MIT License"
- },
- {
-  "id": "schedar",
-  "kind": "synth",
-  "name": "Schedar",
-  "description": "Phase distortion after the Casio CZ: simple and clean, eight waves from round sines to brassy saws and resonant sweeps, shaped by Warp, Width and Sweep.",
-  "maintainer": "frankoooooooo",
-  "repository": "https://github.com/frankoooooooo/cassiopeia",
-  "tag": "v1.0.0",
-  "keywords": [
-   "emulation",
-   "bass",
-   "pad"
-  ],
-  "params": [
-   "Warp",
-   "Width",
-   "Wave",
-   "Sweep"
-  ],
-  "presets": [
-   "Schedar",
-   "Brass",
-   "Hollow",
-   "Pluck",
-   "Vox",
-   "Swell",
-   "Bass Drop",
-   "Glass Bell",
-   "Wow Lead",
-   "Organ Stab",
-   "Night Pad",
-   "Tape Keys"
-  ],
-  "license": "MIT License"
- },
- {
-  "id": "caph",
-  "kind": "synth",
-  "name": "Caph",
-  "description": "Virtual analogue: a gritty pair of detuned oscillators that morph from triangle to pulse to saw and beat against each other, for rich leads and complex pads.",
-  "maintainer": "frankoooooooo",
-  "repository": "https://github.com/frankoooooooo/cassiopeia",
-  "tag": "v1.0.0",
-  "keywords": [
-   "analog",
-   "pad",
-   "bass"
-  ],
-  "params": [
-   "Shape",
-   "Width",
-   "Detune",
-   "Sweep"
-  ],
-  "presets": [
-   "Caph",
-   "Square",
-   "Reed",
-   "Flute",
-   "Strings",
-   "Brass",
-   "Acid Pair",
-   "Supersaw",
-   "Chord Stab",
-   "Sub Bass",
-   "Warm Pad",
-   "Pulse Lead"
-  ],
-  "license": "MIT License"
- },
- {
-  "id": "navi",
-  "kind": "synth",
-  "name": "Navi",
-  "description": "Vector phaseshaping: tunable formants, from vowel-like tones to hard-sync-style leads, shaped by Formant, Inflect and Range.",
-  "maintainer": "frankoooooooo",
-  "repository": "https://github.com/frankoooooooo/cassiopeia",
-  "tag": "v1.0.0",
-  "keywords": [
-   "vocal",
-   "experimental"
-  ],
-  "params": [
-   "Formant",
-   "Inflect",
-   "Range",
-   "Sweep"
-  ],
-  "presets": [
-   "Navi",
-   "Vowel",
-   "Sync",
-   "Hollow",
-   "Glass",
-   "Swell",
-   "Choir",
-   "Talk Bass",
-   "Scream",
-   "Ghost",
-   "Formant Pluck",
-   "Mouth Harp"
-  ],
-  "license": "MIT License"
- },
- {
-  "id": "ruchbah",
-  "kind": "synth",
-  "name": "Ruchbah",
-  "description": "Scanned synthesis: each note strikes a ring of 32 masses that moves and settles while a scanner reads it as a living wavetable, with the family's Sweep.",
-  "maintainer": "frankoooooooo",
-  "repository": "https://github.com/frankoooooooo/cassiopeia",
-  "tag": "v1.0.0",
-  "keywords": [
-   "physical",
-   "experimental",
-   "ambient"
-  ],
-  "params": [
-   "Stiff",
-   "Damping",
-   "Excite",
-   "Sweep"
-  ],
-  "presets": [
-   "Ruchbah",
-   "Singing Bowl",
-   "Spark",
-   "Static Drone",
-   "Drift",
-   "Wire Bass",
-   "Kalimba",
-   "Woodblock",
-   "Rain Pad",
-   "Gong",
-   "Sitar Lead",
-   "Breath Organ"
-  ],
-  "license": "MIT License"
- },
- {
-  "id": "segin",
-  "kind": "synth",
-  "name": "Segin",
-  "description": "VOSIM: each cycle fires a burst of fading sin² pulses at a fixed formant, so every note speaks the same vowel, with the family's bipolar Sweep.",
-  "maintainer": "frankoooooooo",
-  "repository": "https://github.com/frankoooooooo/cassiopeia",
-  "tag": "v1.0.0",
-  "keywords": [
-   "vocal",
-   "lofi"
-  ],
-  "params": [
-   "Formant",
-   "Decay",
-   "Pulses",
-   "Sweep"
-  ],
-  "presets": [
-   "Segin",
-   "Ah",
-   "Oo",
-   "Chip",
-   "Wah",
-   "Breath",
-   "Robot",
-   "Choir",
-   "Bass Voice",
-   "Whisper Pad",
-   "Throat",
-   "Bleep"
-  ],
-  "license": "MIT License"
- },
- {
-  "id": "achird",
-  "kind": "synth",
-  "name": "Achird",
-  "description": "Walsh functions: fifteen square-step waves summed into a 16-step, chip-edged cycle, tilted dark to harsh and folded, with the family's bipolar Sweep.",
-  "maintainer": "frankoooooooo",
-  "repository": "https://github.com/frankoooooooo/cassiopeia",
-  "tag": "v1.0.0",
-  "keywords": [
-   "lofi",
-   "experimental"
-  ],
-  "params": [
-   "Tilt",
-   "Balance",
-   "Fold",
-   "Sweep"
-  ],
-  "presets": [
-   "Achird",
-   "Chip",
-   "Organ",
-   "Grit",
-   "Ladder",
-   "Swell",
-   "8-Bit Bass",
-   "Arcade Lead",
-   "Crushed Pad",
-   "Fold Pluck",
-   "Bit Bell",
-   "Square Drone"
-  ],
-  "license": "MIT License"
- },
- {
-  "id": "neuroform",
-  "kind": "synth",
-  "name": "neuroform",
-  "description": "A creature beneath your OP-XY's broken floor, voiced through deep neuro bass, phase-modulation growls, dual moving notch filters and biting saturation.",
-  "maintainer": "V714",
-  "repository": "https://github.com/V714/opxy-synths",
-  "tag": "neuroform-v1.0.0",
-  "keywords": [
-   "bass",
-   "fm",
-   "analog"
-  ],
-  "params": [
-   "neuro",
-   "fracture",
-   "void",
-   "overload"
-  ],
-  "presets": [],
   "license": "MIT License"
  }
 ]

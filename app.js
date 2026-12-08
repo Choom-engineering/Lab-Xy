@@ -1,8 +1,8 @@
 // LAB_XY — Open-XY machines played from an OP-XY in MIDI controller mode.
-import { createControls, shownControls, shiftWord } from './sdk/browser/controls.mjs';
+import { createControls, shownControls } from './sdk/browser/controls.mjs';
 import { PreviewDisplay, SvgDisplay, NoteActivity } from './sdk/browser/display.mjs';
 import { selectArtwork } from './sdk/browser/graphics.mjs';
-import { LANG, L, setLang, translatePage } from './i18n.js?v=37';
+import { LANG, L, setLang, translatePage } from './i18n.js?v=16';
 
 const $ = id => document.getElementById(id);
 const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -20,7 +20,6 @@ const BUILTINS = [
 ];
 const DRUM_NAMES = [L('Grosse caisse'), 'Rim', L('Caisse claire'), 'Clap', L('Cloche'), L('Tom grave'), L('Charley fermé'), L('Tom médium'), 'Zap', L('Tom aigu'), L('Charley ouvert'), L('Cymbale')];
 let MACHINES = [];          // index.json
-let EFFECTS = [];           // effects/index.json : les effets d'envoi Open-XY
 let ENGINE_LIST = [];       // ids, builtins first
 const engineInfo = id => id.startsWith('b:') ? BUILTINS.find(b => b.id === id) : MACHINES.find(m => 'm:' + m.id === id);
 const engineName = id => engineInfo(id)?.name || id.slice(2);
@@ -67,10 +66,7 @@ function syncPattern() {
 }
 // Met un état ancien ou importé au format courant.
 function migrate(s) {
-  // Le bus d'effet Open-XY : l'effet choisi, ses réglages (et sa rangée Shift), son retour ; un envoi par piste.
-  s.ofx = { id: null, v: {}, ret: .7, ...s.ofx };
   s.tracks.forEach(t => {
-    t.ofx = Number.isFinite(t.ofx) ? t.ofx : 0;
     t.player = { type: 0, shape: 0, rate: 1, range: 1, inv: 0, latch: 0, ...t.player };
     t.steps = (t.steps || []).concat(Array(MAX_STEPS).fill(null)).slice(0, MAX_STEPS);
   });
@@ -110,129 +106,7 @@ function defaultState() {
   return { v: 2, bpm: 112, swing: .08, metro: 0, track: 0, oct: 0, mode: 'instrument', sub: 0, selStep: 0, page: 0, follow: 1,
     tracks: t, fx: { div: 2, fb: .38, mix: .3, tone: .55 }, master: .8, projectIdx: 0, pat: 0, song: [], songMode: 0 };
 }
-/* ============================ démos ============================ */
-// Trois morceaux complets, arrangés en motifs enchaînés (Arrange, lecture Morceau).
-// Notation : [pas, note, vélocité, durée en pas, notes ajoutées (accord), condition].
-function demoPattern(def) {
-  return { tracks: Array.from({ length: 8 }, (_, i) => {
-    const d = def[i], steps = Array(MAX_STEPS).fill(null);
-    if (d) d.n.forEach(([s, n, v, len, x, cond]) => {
-      const st = step(n, v ?? .8, len ?? 1);
-      if (x) st.x = x;
-      if (cond) st.cond = cond;
-      steps[s] = st;
-    });
-    return { len: d?.len || 16, steps };
-  }) };
-}
-const beats = (steps, n, v, cond) => steps.map(s => [s, n, v, 1, null, cond]);
-const bars = (notes, every = 16, count = 4) => Array.from({ length: count }, (_, b) => notes.map(([s, ...r]) => [s + b * every, ...r])).flat();
-const M10 = k => (k + .5) / 10;  // le module k de Flux
-function demoState(name, bpm, swing, tracks, patterns, song, fx) {
-  const t = tracks.map(([engine, o]) => Object.assign(newTrack(engine), o));
-  while (t.length < 8) t.push(Object.assign(newTrack('b:analog'), { vol: .7 }));
-  const pats = Array.from({ length: PATTERNS }, (_, k) => patterns[k] ? demoPattern(patterns[k]) : null);
-  return { name, data: { v: 2, bpm, swing, metro: 0, track: 0, oct: 0, mode: 'instrument', sub: 0, selStep: 0, page: 0, follow: 1,
-    tracks: t, fx: { div: 2, fb: .35, mix: .28, tone: .5, ...fx }, master: .8, projectIdx: 0, pat: 0, patterns: pats,
-    song: song.map(([p, r]) => ({ p, r })), songMode: 1 } };
-}
-function demoProjects() {
-  // House, 122 BPM, la mineur : Am9 / Dm9, piano Flux, nappe Halcyon, étincelles de verre.
-  const kick = beats([0, 4, 8, 12], 36, .95), clap = beats([4, 12], 39, .8), ch = beats([2, 6, 10], 42, .55),
-    ghost = beats([1, 3, 5, 7, 9, 11, 13, 15], 42, .22, 3), oh = [[14, 46, .5]], chh = [[14, 42, .55]];
-  const hBass = [[2, 45, .9], [6, 45, .85], [10, 45, .9], [13, 48, .7], [14, 45, .85], [18, 38, .9], [22, 38, .85], [26, 41, .9], [29, 43, .7], [30, 38, .85]];
-  const hKeys = [[3, 60, .7, 2, [64, 67, 71]], [10, 60, .6, 2, [64, 67, 71]], [19, 60, .7, 2, [64, 65, 69]], [26, 60, .6, 2, [64, 65, 69]]];
-  const hPad = [[0, 57, .6, 16, [60, 64, 67]], [16, 53, .6, 16, [57, 60, 64]]];
-  const hGlass = [[12, 88, .5, 2, null, 6], [28, 84, .45, 2]], hPerc = beats([3, 7, 11], 37, .35).concat([[15, 45, .3, 1, null, 2]]);
-  const house = demoState(L('Démo : House'), 122, .12, [
-    ['b:drums', { p: [.45, .5, .35, .25], vol: .85, send: .04 }],
-    ['b:drums', { p: [.6, .4, .6, .3], vol: .55, send: .15 }],
-    ['b:analog', { p: [.1, .15, .3, .35], env: [0, .3, .4, .15], vol: .78, send: .02 }],
-    ['m:flux', { mv: { module: M10(0), tone: .5, fm: .3, decay: .45, stretch: .5, field: .75, flow: .25, hammer: .55 }, env: [0, .45, .6, .38], vol: .7, send: .25 }],
-    ['m:halcyon', { mv: { warmth: .35, swell: .6, drift: .15, air: .25, hiss: 0, chord: 0, ensemble: .35, age: .1 }, env: [.55, .45, .6, .75], vol: .5, send: .3 }],
-    ['m:flux', { mv: { module: M10(3), tone: .55, fm: .2, decay: .6, stretch: .5, field: .9, flow: .4, hammer: .5 }, env: [0, .45, .6, .6], vol: .42, send: .5 }],
-  ], [
-    { 0: { n: [...kick, ...ch, ...chh, ...ghost] }, 4: { len: 32, n: hPad } },
-    { 0: { n: [...kick, ...clap, ...ch, ...chh, ...ghost] }, 1: { n: hPerc }, 2: { len: 32, n: hBass }, 4: { len: 32, n: hPad } },
-    { 0: { n: [...kick, ...clap, ...ch, ...oh, ...ghost] }, 1: { n: hPerc }, 2: { len: 32, n: hBass }, 3: { len: 32, n: hKeys }, 4: { len: 32, n: hPad }, 5: { len: 32, n: hGlass } },
-    { 1: { n: beats([3, 11], 37, .3) }, 3: { len: 32, n: hKeys }, 4: { len: 32, n: hPad }, 5: { len: 32, n: hGlass } },
-  ], [[0, 2], [1, 4], [2, 4], [3, 2], [2, 4]]);
-
-  // Techno, 130 BPM : ligne acide, cloche Flux en tourbillon, drone, et Babel qui chante « sys-tem rea-dy ».
-  const tKick = beats([0, 4, 8, 12], 36, 1), tClap = beats([4, 12], 39, .6), tRim = [[10, 37, .45], [15, 37, .3, 1, null, 3]];
-  const tHat = Array.from({ length: 16 }, (_, k) => [k, 42, k % 2 ? .28 : .45, 1, null, k % 4 === 3 ? 4 : 0]), tOh = beats([2, 6, 10, 14], 46, .55);
-  const acid = [[0, 36, .95], [2, 36, .6], [3, 48, .85], [5, 36, .6], [6, 39, .9], [8, 36, .6], [10, 43, .85], [11, 36, .6], [13, 48, .9], [14, 46, .7]];
-  const tBell = [[6, 60, .6, 1, [63, 67], 6], [14, 58, .55, 1, [62, 65]]];
-  const tVoice = [[0, 48, .8, 3], [4, 48, .8, 3], [8, 51, .8, 3], [12, 46, .8, 3]];
-  const techno = demoState(L('Démo : Techno'), 130, 0, [
-    ['b:drums', { p: [.35, .6, .3, .2], vol: .9, send: .02 }],
-    ['b:drums', { p: [.7, .3, .6, .4], vol: .5, send: .1 }],
-    ['m:acidrain', { mv: { cutoff: .3, reso: .65, envmod: .6, decay: .35, accent: .83, slide: .83, ph: 1, dew: .1 }, env: [0, .45, .6, .2], vol: .62, send: .12 }],
-    ['m:flux', { mv: { module: M10(5), tone: .5, fm: .5, decay: .35, stretch: .65, field: 1, flow: .9, hammer: .7 }, env: [0, .45, .6, .45], vol: .45, send: .4 }],
-    ['m:drone', { mv: { spread: .5, tone: .35, motion: .5, sub: .6, reso: .35, rate: .3, fifth: .4 }, env: [.7, .45, .6, .8], vol: .45, send: .2 }],
-    ['m:babel', { mv: { words: .95, word: (1 + .5) / 25, voice: .5 / 3, speed: .5, melody: 0, size: .45, grit: .3, breath: 0 }, env: [0, .45, .6, .25], vol: .6, send: .35 }],
-  ], [
-    { 0: { n: tKick }, 1: { n: tHat }, 4: { n: [[0, 36, .6, 16]] } },
-    { 0: { n: [...tKick, ...tClap, ...tRim] }, 1: { n: [...tHat, ...tOh] }, 2: { n: acid }, 4: { n: [[0, 36, .6, 16]] } },
-    { 0: { n: [...tKick, ...tClap, ...tRim] }, 1: { n: [...tHat, ...tOh] }, 2: { n: acid }, 3: { n: tBell }, 4: { n: [[0, 36, .6, 16]] }, 5: { n: tVoice } },
-    { 1: { n: tOh }, 3: { n: tBell }, 4: { n: [[0, 36, .6, 16]] }, 5: { n: tVoice } },
-  ], [[0, 8], [1, 8], [2, 8], [3, 4], [2, 8], [1, 4]]);
-
-  // Easy listening jazz, 92 BPM, swing : Dm9 / G13 / Cmaj9 / A7, Rhodes et vibraphone Flux, contrebasse.
-  const jDrums = bars([[0, 47, .45], [4, 47, .4], [7, 47, .3], [8, 47, .45], [12, 47, .4], [15, 47, .3], [4, 42, .35], [12, 42, .35], [0, 36, .45], [10, 36, .3, 1, null, 3], [12, 37, .4]]);
-  const jBass = [[0, 38], [4, 41], [8, 45], [12, 48], [16, 43], [20, 47], [24, 50], [28, 49], [32, 36], [36, 40], [40, 43], [44, 45], [48, 45], [52, 44], [56, 43], [60, 40]].map(([s, n]) => [s, n, .85, 3]);
-  const chords = [[53, [57, 60, 64]], [53, [59, 64, 69]], [52, [55, 59, 62]], [55, [61, 64, 70]]];
-  const jKeys = chords.flatMap(([n, x], b) => [[b * 16 + 2, n, .6, 3, x], [b * 16 + 10, n, .5, 2, x]]);
-  const jPad = chords.map(([n, x], b) => [b * 16, n - 12, .5, 16, [n, ...x.slice(1)]]);
-  const melody = [[0, 69, .7, 3], [3, 72, .65, 3], [6, 76, .75, 4], [12, 74, .6, 3], [16, 71, .7, 4], [22, 67, .6, 2], [24, 69, .6, 2], [26, 71, .65, 2], [28, 74, .7, 3],
-    [32, 76, .75, 6], [40, 72, .6, 2], [43, 71, .6, 2], [46, 67, .6, 2], [48, 69, .7, 6], [56, 73, .6, 2], [59, 70, .55, 2], [62, 69, .6, 2]];
-  const jazz = demoState(L('Démo : Easy jazz'), 92, .24, [
-    ['b:drums', { p: [.3, .6, .25, .5], vol: .6, send: .08 }],
-    ['m:karplus', { mv: { bright: .15, pick: .7, damp: .35, spread: 0 }, env: [0, .45, .6, .3], vol: .85, send: .05, transpose: 0 }],
-    ['m:flux', { mv: { module: M10(0), tone: .45, fm: .22, decay: .5, stretch: .5, field: .6, flow: .2, hammer: .4 }, env: [0, .45, .6, .4], vol: .6, send: .2 }],
-    ['m:flux', { mv: { module: M10(4), tone: .5, fm: .12, decay: .75, stretch: .5, field: .65, flow: .3, hammer: .45 }, env: [0, .45, .6, .5], vol: .55, send: .3 }],
-    ['m:halcyon', { mv: { warmth: .5, swell: .7, drift: .1, air: .15, hiss: 0, chord: 0, ensemble: .3, age: 0 }, env: [.6, .45, .6, .7], vol: .32, send: .25 }],
-  ], [
-    { 1: { len: 64, n: jBass }, 2: { len: 64, n: jKeys }, 4: { len: 64, n: jPad } },
-    { 0: { len: 64, n: jDrums }, 1: { len: 64, n: jBass }, 2: { len: 64, n: jKeys }, 4: { len: 64, n: jPad } },
-    { 0: { len: 64, n: jDrums }, 1: { len: 64, n: jBass }, 2: { len: 64, n: jKeys }, 3: { len: 64, n: melody }, 4: { len: 64, n: jPad } },
-    { 0: { len: 64, n: jDrums }, 1: { len: 64, n: jBass }, 2: { len: 64, n: jKeys }, 3: { len: 64, n: melody.map(([s, n, v, l]) => [s, n, v, l, null, 3]) } },
-  ], [[0, 1], [1, 1], [2, 2], [3, 1], [2, 2], [0, 1]], { div: 1, fb: .3, mix: .25 });
-  // Ambient IDM, 88 BPM : Fmaj9 / Am9 / Dm9 / Bbmaj7#11. Galileo et Curio en rythmes cassés, nappe Nexus,
-  // arpège Butterfly et lueurs Moth (en 48 pas contre 64 : elles se décalent à chaque tour), le tout dans Lustre.
-  const iChords = [[41, [53, 57, 60, 64, 67]], [45, [57, 60, 64, 67, 71]], [38, [50, 53, 57, 60, 64]], [46, [50, 53, 57, 62, 64]]];
-  const iKick = bars([[0, 53, .9], [7, 53, .55, 1, null, 3], [10, 54, .8], [14, 53, .4, 1, null, 2]]);
-  const iSnare = bars([[4, 55, .7], [12, 55, .75], [13, 56, .3, 1, null, 3], [15, 75, .25, 1, null, 2]]);
-  const iHats = bars(Array.from({ length: 16 }, (_, k) => [k, k % 4 === 2 ? 60 : 59, k % 2 ? .25 : .4, 1, null, k % 4 === 3 ? 3 : k % 2 ? 4 : 0]));
-  const iTicks = bars([[3, 74, .35, 1, null, 4], [6, 73, .3, 1, null, 3], [11, 74, .3, 1, null, 4], [9, 69, .4, 1, null, 6]]);
-  const iCurio = [[2, 67, .45, 1, null, 3], [9, 73, .5], [18, 55, .4, 1, null, 4], [27, 76, .35, 1, null, 3], [34, 73, .45], [41, 70, .35, 1, null, 2],
-    [50, 67, .4, 1, null, 3], [57, 73, .5], [62, 74, .3, 1, null, 3]];
-  const iBass = iChords.flatMap(([n], b) => [[b * 16, n, .8, 6], [b * 16 + 7, n, .5, 2], [b * 16 + 10, n + 7, .55, 3, null, 3], [b * 16 + 14, n + 12, .4, 1, null, 2]]);
-  const iPad = iChords.map(([n, x], b) => [b * 16, n + 12, .55, 16, x.slice(1, 4)]);
-  // Arpège montant-descendant en doubles croches, quelques notes laissées au hasard.
-  const iArp = iChords.flatMap(([, x], b) => [0, 1, 2, 3, 4, 3, 2, 1, 2, 3, 4, 3, 2, 1, 0, 2].map((k, s) => [b * 16 + s, x[k] + 12, s % 4 ? .45 : .6, 1, null, s % 4 === 3 ? 4 : s === 14 ? 3 : 0]));
-  // Lueurs Moth (preset Lantern : sans frappe, elles gonflent doucement) en noires pointées, sur 48 pas.
-  const iBells = [0, 6, 12, 18, 24, 30, 36, 42].map((s, k) => [s, [76, 72, 69, 79, 74, 72, 67, 71][k], .6 + (k % 3) * .08, 4, null, k % 4 === 3 ? 3 : 0]);
-  const idm = demoState(L('Démo : Ambient IDM'), 88, .06, [
-    ['m:galileo', { vol: 1, send: .06, ofx: .25 }],
-    ['m:curio', { vol: .9, send: .2, ofx: .55, pan: .25 }],
-    ['b:analog', { p: [.05, .12, .22, .15], env: [.02, .5, .55, .35], vol: .85, send: 0 }],
-    ['m:nexus', { mv: { shape: 0, detune: .3, bright: .4, reso: .4, chorus: .8, ring: 0, swell: .55, bite: 0, sine: 0, octave: .625, lowcut: .22, noise: .15, balance: .42, ratio: .3125, spread: .85, drift: .4 },
-      env: [.5, .45, .6, .8], vol: .78, send: .15, ofx: .7 }],
-    ['m:butterfly', { mv: { flux: .8284, coupling: .812, spread: .666, strike: 1, glow: .608, site: .12, tilt: .55, wingbeat: 0 }, env: [0, .45, .6, .45], vol: .9, send: .3, ofx: .6, pan: -.2 }],
-    ['m:moth', { mv: { fold: .45, fm: .15, ratio: .4062, strike: 0, glow: .95, bias: .3, mode: 0, drift: .4 }, env: [.1, .45, .6, .7], vol: .65, send: .4, ofx: .8, pan: .3 }],
-  ], [
-    { 3: { len: 64, n: iPad }, 5: { len: 48, n: iBells } },
-    { 3: { len: 64, n: iPad }, 4: { len: 64, n: iArp }, 5: { len: 48, n: iBells }, 1: { len: 64, n: iCurio } },
-    { 0: { len: 64, n: [...iKick, ...iSnare, ...iHats, ...iTicks] }, 1: { len: 64, n: iCurio }, 2: { len: 64, n: iBass }, 3: { len: 64, n: iPad }, 4: { len: 64, n: iArp }, 5: { len: 48, n: iBells } },
-    { 0: { len: 64, n: [...iKick, ...iTicks] }, 2: { len: 64, n: iBass }, 3: { len: 64, n: iPad }, 4: { len: 64, n: iArp.map(([s, n, v, l]) => [s, n, v * .8, l, null, 3]) }, 5: { len: 48, n: iBells } },
-  ], [[0, 1], [1, 2], [2, 4], [3, 2], [2, 2], [0, 1]], { div: 3, fb: .45, mix: .22, tone: .45 });
-  idm.data.ofx = { id: 'lustre', ret: .85, preset: 1, page: 0,
-    v: { size: .5, swarm: .85, decay: .72, space: .8, shimmer: .35, reverse: .1, drift: .2, tone: .72 } };  // « Glass garden »
-  return [idm, house, techno, jazz];
-}
-
-const VERSION = '37';
+const VERSION = '16';
 // Remise à zéro : ?reset dans l'adresse, ou le bouton « Réinitialiser ».
 if (new URLSearchParams(location.search).has('reset')) {
   try { localStorage.removeItem('xy-studio-v2'); } catch (e) {}
@@ -242,8 +116,7 @@ function loadState() {
   try { const s = JSON.parse(localStorage.getItem('xy-studio-v2') || 'null'); if (s && s.v === 2 && s.tracks?.length === 8) return s; } catch (e) {}
   return null;
 }
-// Premier lancement : la démo Ambient IDM s'ouvre.
-let S = migrate(loadState() || JSON.parse(JSON.stringify(demoProjects()[0].data)));
+let S = migrate(loadState() || defaultState());
 linkPattern();
 let keymap = (() => { try { return JSON.parse(localStorage.getItem('xy-keymap') || '{}'); } catch (e) { return {}; } })();
 let saveTimer = 0;
@@ -289,70 +162,6 @@ async function machineFiles(id) {
   ]);
   return { manifest, wasm, art, gray };
 }
-/* Effets d'envoi Open-XY (effects/<id>/, tools/effect_build.py). */
-const effectCache = new Map();
-function loadEffect(id) {
-  if (!effectCache.has(id)) {
-    effectCache.set(id, (async () => {
-      let manifest, wasm;
-      if (LOCAL) {
-        if (!window.XY_EFFECT_DATA?.[id]) await loadScript(`effects/${id}/data.js`);
-        const d = window.XY_EFFECT_DATA[id]; manifest = d.manifest; wasm = b64bytes(d.wasm).buffer;
-      } else {
-        manifest = await (await fetch(`effects/${id}/manifest.json`)).json();
-        wasm = await fetch(`effects/${id}/engine.wasm`).then(r => { if (!r.ok) throw new Error(L('engine.wasm manquant')); return r.arrayBuffer(); });
-      }
-      const module = await WebAssembly.compile(wasm);
-      const controls = createControls(manifest.definition);
-      const shift = (manifest.definition.shift || []).filter(p => !p.absent);
-      return { id, manifest, module, controls, shift, name: manifest.definition.name };
-    })().catch(e => { effectCache.delete(id); throw e; }));
-  }
-  return effectCache.get(id);
-}
-let effect = null, effectNode = null, effectGen = 0, effectError = '';
-// Valeurs complètes de l'effet : ses réglages, puis sa rangée Shift (choix normalisés).
-function effectValues(e) {
-  const v = e.controls.defaults();
-  for (const p of e.shift) v[p.id] = (Math.min(p.mapping.labels.length - 1, Math.round(p.default * (p.mapping.labels.length - 1))) + .5) / p.mapping.labels.length;
-  for (const k in v) if (Number.isFinite(S.ofx.v?.[k])) v[k] = cl(S.ofx.v[k]);
-  S.ofx.v = v;
-  return v;
-}
-// Douze mots comme l'OP-XY les donne à process : les huit réglages, puis la rangée Shift.
-function effectWords(e) {
-  const v = effectValues(e), base = {};
-  for (const p of e.controls.parameters) base[p.id] = v[p.id];
-  const words = e.controls.q31(base).slice(0, 8);
-  const row = e.shift.map(p => shiftWord(p, v[p.id]));
-  return [...words, ...row, 0, 0, 0, 0].slice(0, 12);
-}
-async function buildEffect() {
-  const gen = ++effectGen;
-  if (effectNode) { try { effectNode.disconnect(); effectNode.port.close(); } catch (e) {} effectNode = null; }
-  effect = null; effectError = '';
-  if (!S.ofx.id) { render(); return; }
-  try {
-    const e = await loadEffect(S.ofx.id);
-    if (gen !== effectGen) return;
-    effect = e;
-    if (ctx) {
-      const node = new AudioWorkletNode(ctx, 'xy-effect', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2], channelCount: 2,
-        channelCountMode: 'explicit', processorOptions: { module: e.module, words: effectWords(e) } });
-      node.port.onmessage = ({ data }) => { if (data.error) { effectError = data.error; render(); } };
-      ofxIn.connect(node); node.connect(ofxRet);
-      effectNode = node; fxTempo();
-    }
-  } catch (err) { if (gen === effectGen) effectError = String(err.message || err); }
-  render();
-}
-function pushEffect() { save(); if (effect && effectNode) effectNode.port.postMessage({ type: 'parameters', value: effectWords(effect) }); }
-function fxTempo() { effectNode?.port.postMessage({ type: 'tempo', bpm: S.bpm, playing }); }
-function chooseEffect(id) {
-  if (id === S.ofx.id) return;
-  S.ofx.id = id; S.ofx.v = {}; S.ofx.page = 0; S.ofx.preset = 0; save(); buildEffect();
-}
-
 const machineCache = new Map();
 function loadMachine(id) {
   if (!machineCache.has(id)) {
@@ -370,9 +179,7 @@ function loadMachine(id) {
 // Valeurs complètes et valides pour la machine de la piste.
 function machineValues(t, m) {
   const def = m.controls.defaults();
-  // Un kit de batterie : ses réglages de piste sont des décalages des réglages de chaque touche, neutres au milieu (comme sur l'OP-XY).
-  if (m.manifest.drumKeys) for (const p of m.controls.parameters) def[p.id] = .5;
-  for (const p of [...m.controls.parameters, ...shiftRow(m)]) if (Number.isFinite(t.mv?.[p.id])) def[p.id] = cl(t.mv[p.id]);
+  for (const p of m.controls.parameters) if (Number.isFinite(t.mv?.[p.id])) def[p.id] = cl(t.mv[p.id]);
   t.mv = def;
   return def;
 }
@@ -380,7 +187,7 @@ function machineValues(t, m) {
 /* ============================ audio ============================ */
 let outAn = null, recorder = null, recording = false, recChunks = [], recFrames = 0, recStart = 0;
 let punchNode = null;
-let ctx = null, master, limiter, fxIn, delay, dFb, dWet, dTone, dSat, ofxIn, ofxRet, ofxAn;
+let ctx = null, master, limiter, fxIn, delay, dFb, dWet, dTone, dSat;
 const chain = [];   // par piste : gain, pan, envoi, analyseur
 const R = Array.from({ length: 8 }, () => ({ node: null, gen: 0, machine: null, display: null, scene: null, activity: new NoteActivity(), serial: 0, loading: false, error: '' }));
 const envA = x => 0.002 + x * x * 2, envD = x => 0.02 + x * x * 3, envR = x => 0.02 + x * x * 4;
@@ -403,19 +210,13 @@ async function startAudio() {
   recorder.port.onmessage = ({ data }) => { if (recording) { recChunks.push(data); recFrames += data[0].length; if (recFrames > 44100 * 60 * 20) toggleRecording(); } };
   fxIn = ctx.createGain(); // entrée commune des envois ; le délai derrière peut être reconstruit
   buildDelay();
-  // Le bus d'effet Open-XY : la somme des envois, l'effet choisi, son retour.
-  ofxIn = ctx.createGain(); ofxIn.channelCount = 2; ofxIn.channelCountMode = 'explicit';
-  ofxRet = ctx.createGain(); ofxRet.connect(master);
-  ofxAn = ctx.createAnalyser(); ofxAn.fftSize = 1024; ofxRet.connect(ofxAn);
   for (let i = 0; i < 8; i++) {
-    const g = ctx.createGain(), pan = ctx.createStereoPanner(), send = ctx.createGain(), osend = ctx.createGain(), an = ctx.createAnalyser();
+    const g = ctx.createGain(), pan = ctx.createStereoPanner(), send = ctx.createGain(), an = ctx.createAnalyser();
     an.fftSize = 1024;
     g.connect(pan); pan.connect(master); g.connect(send); send.connect(fxIn); g.connect(an);
-    pan.connect(osend); osend.connect(ofxIn);
-    chain.push({ g, pan, send, osend, an, buf: new Float32Array(1024) });
+    chain.push({ g, pan, send, an, buf: new Float32Array(1024) });
   }
   applyFx();
-  buildEffect();
   await Promise.all(S.tracks.map((_, i) => buildNode(i)));
   startClock();
 }
@@ -453,8 +254,8 @@ async function buildNode(i) {
     catch (e) { r.display = r.scene = null; }
     r.activity = new NoteActivity();
     if (ctx) {
-      const node = new AudioWorkletNode(ctx, 'xy-machine', { numberOfInputs: 0, numberOfOutputs: 1, outputChannelCount: [2],
-        processorOptions: { module: m.module, parameters: m.controls.q31(values), drumKeys: m.manifest.drumKeys || null } });
+      const node = new AudioWorkletNode(ctx, 'xy-machine', { numberOfInputs: 0, numberOfOutputs: 1, outputChannelCount: [1],
+        processorOptions: { module: m.module, parameters: m.controls.q31(values) } });
       node.port.onmessage = ({ data }) => { if (data.error) { r.error = data.error; toast(engineName(t.engine) + ' : ' + data.error); } };
       node.connect(chain[i].g);
       r.node = node;
@@ -479,9 +280,6 @@ function sendParams(i, locks, when) {
     const v = { ...machineValues(t, r.machine) };
     if (locks) for (const k in locks) if (k.startsWith('m:') && k.slice(2) in v) v[k.slice(2)] = locks[k];
     r.node.port.postMessage({ type: 'parameters', value: r.machine.controls.q31(v), when: when || 0 });
-    // Attaque et relâche des notes de la machine (p-lockables comme celles des moteurs intégrés).
-    const e = t.env.map((x, k) => locks?.['e' + k] ?? x);
-    r.node.port.postMessage({ type: 'env', attack: envA(e[0]), release: envR(e[3]), when: when || 0 });
   } else r.node.port.postMessage({ type: 'params', value: builtinParams(t, locks), when: when || 0 });
 }
 // Dernière série de p-locks envoyée à chaque piste ('' : réglages de base).
@@ -501,14 +299,11 @@ function pushTrack(i) {
   c.g.gain.setTargetAtTime(t.mute ? 0 : t.vol * t.vol * boost, now, .01);
   c.pan.pan.setTargetAtTime(t.pan, now, .01);
   c.send.gain.setTargetAtTime(t.send, now, .01);
-  c.osend.gain.setTargetAtTime(t.ofx * t.ofx, now, .01);
 }
 function applyFx() {
   save(); if (!ctx || !delay) return;
   const now = ctx.currentTime;
   delay.delayTime.setTargetAtTime(60 / S.bpm * DIVS[S.fx.div].b, now, .05);
-  if (ofxRet) ofxRet.gain.setTargetAtTime(S.ofx.ret * S.ofx.ret * 1.5, now, .02);
-  fxTempo();
   dFb.gain.setTargetAtTime(Math.min(.8, S.fx.fb * .8), now, .02);
   dWet.gain.setTargetAtTime(S.fx.mix, now, .02);
   dTone.frequency.setTargetAtTime(400 * Math.pow(2, S.fx.tone * 5.5), now, .02);
@@ -531,8 +326,6 @@ function voiceOn(i, n, vel, when) {
   const delayMs = when && ctx ? Math.max(0, (when - ctx.currentTime) * 1000) : 0;
   setTimeout(() => {
     if (r.activity.noteOn(n)) r.serial = (r.serial + 1) >>> 0;
-    const keys = r.machine?.manifest.drumKeys;
-    if (keys) r.model = keys[(((n - 53) % 24) + 24) % 24].model;  // l'écran du kit montre la touche jouée
     if (S.tracks[i].engine === 'b:drums') hits[((n % 12) + 12) % 12] = performance.now();
   }, delayMs);
 }
@@ -654,12 +447,12 @@ function play() {
   stopArmed = false; queue = []; patStep = 0;
   if (S.songMode && S.song.length) { songRow = 0; songRep = 0; if (S.song[0].p !== S.pat) switchPattern(S.song[0].p); }
   clockTime = ctx.currentTime + .06; clockStep = 0;
-  playing = true; fxTempo(); render();
+  playing = true; render();
 }
 function stop() {
   if (!playing || stopArmed) { if (ctx) panicAll(); stopArmed = false; }
   else { stopArmed = true; toast(L('Arrêté · Stop encore pour couper tout le son')); }
-  playing = false; queue = []; curSeq = -1; fxTempo();
+  playing = false; queue = []; curSeq = -1;
   for (let i = 0; i < 8; i++) if (lockSig[i]) { lockSig[i] = ''; sendParams(i, null, 0); }
   render();
 }
@@ -801,13 +594,8 @@ function mKey(k) {
     heldSteps.forEach(j => { const st = T().steps[j]; if (!st?.locks) return; keys.forEach(key => { if (key in st.locks) { delete st.locks[key]; n++; } }); if (!Object.keys(st.locks).length) delete st.locks; stepTouched.add(j); });
     lockSig[S.track] = ''; save(); toast(L('{n} p-lock(s) effacé(s)', { n })); render(); return;
   }
-  if (S.mode === 'auxiliary' && k === 1 && S.sub === 1) { S.ofx.page = S.ofx.page ? 0 : 1; save(); render(); return; }
-  if (S.mode === 'mix' && k === 3 && S.sub === 3) { S.mixFx = S.mixFx ? 0 : 1; render(); return; }
   if (S.mode === 'arrange' && k === S.sub && k === 2) { copyPattern(); return; }
   if (S.mode === 'arrange' && k === S.sub && k === 3) { clearPattern(); return; }
-  if (S.mode === 'instrument' && k === 2 && S.sub === 2 && isMachine(T().engine)) { S.tpage = S.tpage ? 0 : 1; render(); return; }
-  if (S.mode === 'instrument' && k < 2 && S.sub === k && isMachine(T().engine) && hasShift()) { S.srow = S.srow ? 0 : 1; render(); return; }
-  if (k >= 2) S.srow = 0;
   S.sub = k; render();
 }
 function stepDown(i) {
@@ -845,20 +633,10 @@ function applyProject(data) {
   S = migrate({ ...defaultState(), patterns: null, song: [], ...data, projectIdx: keep, mode: 'projects', sub: 0 });
   linkPattern(); nextPat = null;
   S.tracks.forEach((t, i) => buildNode(i));
-  applyFx(); buildEffect(); save(); render();
+  applyFx(); save(); render();
 }
-// Les démos suivent les projets sauvés dans la liste : projets, « nouveau », puis les démos.
-const DEMOS = demoProjects();
-const demoAt = (list, idx) => idx > list.length ? DEMOS[idx - list.length - 1] : null;
 function projectAction(k) {
-  const list = projects(), idx = S.projectIdx, demo = demoAt(list, idx);
-  if (k === 0 && demo) { // charger une démo
-    applyProject(JSON.parse(JSON.stringify(demo.data))); S.projectIdx = idx; toast(demo.name + L(' chargé')); render(); return;
-  }
-  if (k === 1 && demo) { // une démo se sauve comme un nouveau projet
-    const entry = { name: demo.name.replace(/^[^:]*: /, ''), date: new Date().toISOString(), data: snapshot() };
-    list.push(entry); S.projectIdx = list.length - 1; storeProjects(list); toast(entry.name + L(' sauvé')); render(); return;
-  }
+  const list = projects(), idx = S.projectIdx;
   if (k === 0) { // charger
     if (!list[idx]) { toast(L('Choisis un projet avec l\'encodeur 1')); return; }
     try { applyProject(list[idx].data); toast(list[idx].name + L(' chargé')); } catch (e) { toast(L('Projet illisible : ') + e.message); }
@@ -911,27 +689,7 @@ function machineSlots(m, second) {
     return s < 0 ? null : s;
   });
 }
-// La rangée Shift d'une machine (SDK 1.13) : huit réglages de plus, 4 par page (sur l'OP-XY, en tenant Shift).
-const shiftRow = m => (m.controls.shift || []).filter(p => !p.absent);
-const shiftSlots = (m, second) => [0, 1, 2, 3].map(k => { const p = m.controls.shift?.[k + (second ? 4 : 0)]; return p && !p.absent ? p : null; });
-function hasShift() { const r = R[S.track]; return !!(r.machine && shiftRow(r.machine).length); }
 function hasPage2() { const r = R[S.track]; return !!(r.machine && machineSlots(r.machine, true).some(s => s !== null)); }
-// L'effet Open-XY sur les encodeurs : sa page (positions 0–3), sans son « Dry » (le bus garde le son direct).
-function effectSlots(e, second) {
-  const ps = e.controls.parameters, pos = e.controls.positions;
-  // Les réglages 5 à 8 d'un effet sans « control » vont sur les encodeurs 1 à 4 de sa page 2, comme sur l'OP-XY.
-  return [0, 1, 2, 3].map(k => ps.find((p, j) => pos[j] !== null && pos[j] % 4 === k && (second ? j >= 4 : j < 4) && !p.absent && p.id !== e.manifest.dry) || null);
-}
-function effectDesc(e, p) {
-  const get = () => effectValues(e)[p.id], set = v => { S.ofx.v[p.id] = v; pushEffect(); };
-  const row = e.shift.includes(p);
-  const text = () => row ? p.mapping.labels[Math.min(p.mapping.labels.length - 1, Math.floor(get() * p.mapping.labels.length))] : e.controls.displayValue(p.id, { ...effectValues(e), [p.id]: get() });
-  if (p.mapping?.kind === 'enum') {
-    const count = p.mapping.labels.length;
-    return { label: p.label, int: true, norm: get, text, add: d => set((cl(Math.floor(get() * count) + d, 0, count - 1) + .5) / count) };
-  }
-  return { label: p.label, norm: get, text, add: d => set(cl(get() + d / 100)) };
-}
 // Pendant qu'un pas est tenu, un paramètre de son se lit et s'écrit dans les p-locks de ce pas.
 const heldLockStep = () => heldSteps.size ? T().steps[[...heldSteps][0]] || null : null;
 function lockable(key, get, set) {
@@ -949,7 +707,7 @@ function lockCont(key, label, get, set, fmt) {
   return { ...cont(label + lockMark(key), g, s2, fmt), lockKey: key };
 }
 function machineDesc(i, slot) {
-  const r = R[i], m = r.machine, p = typeof slot === 'object' ? slot : m.controls.parameters[slot], t = S.tracks[i], key = 'm:' + p.id;
+  const r = R[i], m = r.machine, p = m.controls.parameters[slot], t = S.tracks[i], key = 'm:' + p.id;
   const [get, set] = lockable(key, () => t.mv[p.id], v => { t.mv[p.id] = v; pushTrack(i); });
   const text = () => m.controls.displayValue(p.id, { ...machineValues(t, m), [p.id]: get() });
   const label = p.label + lockMark(key);
@@ -965,16 +723,13 @@ function page() {
   switch (S.mode) {
     case 'instrument': {
       const mach = isMachine(t.engine), drums = t.engine === 'b:drums';
-      // Machines : M1 et M2 montrent leurs deux pages de réglages. M3 rappuyé : Piste 2/2, l'attaque et la relâche des machines.
-      const sr = mach && S.srow && hasShift();
-      const subs = [mach ? (sr ? 'Shift 1' : 'Machine') : L('Son'), mach ? (sr ? 'Shift 2' : hasPage2() ? 'Page 2' : '—') : drums ? '—' : L('Enveloppe'), mach ? L('Piste') + ' ' + (S.tpage ? 2 : 1) + '/2' : L('Piste'), L('Pas')];
+      const subs = [mach ? 'Machine' : L('Son'), mach ? (hasPage2() ? 'Page 2' : '—') : drums ? '—' : L('Enveloppe'), L('Piste'), L('Pas')];
       let encs = nil, msg = '';
       if (S.sub === 0 || (S.sub === 1 && mach)) {
         if (mach) {
           const r = R[i];
           if (!r.machine) msg = r.error ? L('Machine indisponible : ') + r.error : L('Chargement de la machine…');
-          else if (sr) { encs = shiftSlots(r.machine, S.sub === 1).map(p => p && machineDesc(i, p)); msg = L('Rangée Shift (comme en tenant Shift sur l\'OP-XY). Rappuie sur M1 ou M2 pour revenir.'); }
-          else { const slots = machineSlots(r.machine, S.sub === 1); encs = slots.map(s => s === null ? null : machineDesc(i, s)); if (hasShift()) msg = L('Rappuie sur M1 ou M2 : la rangée Shift, huit réglages de plus.'); }
+          else { const slots = machineSlots(r.machine, S.sub === 1); encs = slots.map(s => s === null ? null : machineDesc(i, s)); }
         } else if (S.sub === 0) {
           const b = engineInfo(t.engine);
           encs = [0, 1, 2, 3].map(k => lockCont('p' + k, b.params[k], () => T().p[k], v => { T().p[k] = v; tp(); }, v => fmtBuiltin(T().engine, k, v)));
@@ -982,19 +737,12 @@ function page() {
       } else if (S.sub === 1 && !drums) {
         const names = [L('Attaque'), L('Déclin'), L('Maintien'), L('Relâche')], F = [v => sec(envA(v)), v => sec(envD(v)), pct, v => sec(envR(v))];
         encs = [0, 1, 2, 3].map(k => lockCont('e' + k, names[k], () => T().env[k], v => { T().env[k] = v; tp(); }, F[k]));
-      } else if (S.sub === 2 && mach && S.tpage) {
-        // Une machine Open-XY n'a ici qu'une attaque et une relâche (son propre son fait le reste).
-        const A = lockCont('e0', L('Attaque'), () => T().env[0], v => { T().env[0] = v; tp(); }, v => sec(envA(v)));
-        const Rl = lockCont('e3', L('Relâche'), () => T().env[3], v => { T().env[3] = v; tp(); }, v => sec(envR(v)));
-        encs = [A, null, null, Rl];
-        msg = L('La relâche fait durer le son après le relâchement de la note : les queues de nappes, de cloches, de pianos.');
       } else if (S.sub === 2) {
         encs = [
           ints(L('Moteur'), () => Math.max(0, ENGINE_LIST.indexOf(T().engine)), v => queueEngine(i, ENGINE_LIST[v]), 0, ENGINE_LIST.length - 1, v => engineName(ENGINE_LIST[v] || '')),
           ints(L('Transposition'), () => T().transpose, v => { T().transpose = v; save(); }, -24, 24, v => signed(v) + ' dt'),
           cont(L('Niveau'), () => T().vol, v => { T().vol = v; tp(); }, pct),
           cont(L('Envoi délai'), () => T().send, v => { T().send = v; tp(); }, pct)];
-        if (mach) msg = L('Rappuie sur M3 : attaque et relâche de la machine.');
       } else if (S.sub === 3) {
         const st = () => T().steps[S.selStep];
         if (!st()) msg = L('Pas ') + (S.selStep + 1) + L(' vide. Touche un pas pour le créer, puis règle-le ici.');
@@ -1010,33 +758,14 @@ function page() {
       } else msg = L('Rien sur cette sous-page pour ce moteur.');
       return { subs, encs, msg };
     }
-    case 'auxiliary': {
-      // M1 : le délai. M2 : l'effet Open-XY (rappuyé : sa page 2). M3 : sa rangée Shift. M4 : le bus (effet, preset, retour, envoi).
-      const e = effect, two = e && effectSlots(e, true).some(Boolean);
-      const subs = [L('Délai'), e ? (S.ofx.page && two ? 'FX 2/2' : two ? 'FX 1/2' : 'FX') : 'FX', e?.shift.length ? 'Shift' : '—', 'Bus'];
-      if (S.sub === 0) return { subs, encs: [
+    case 'auxiliary':
+      return { subs: [L('Délai'), '—', '—', '—'], msg: S.sub ? L('Rien sur cette sous-page.') : '', encs: S.sub ? nil : [
         ints('Division', () => S.fx.div, v => { S.fx.div = v; applyFx(); }, 0, DIVS.length - 1, k => DIVS[k].l),
         cont(L('Retour'), () => S.fx.fb, v => { S.fx.fb = v; applyFx(); }, pct),
         cont('Mix', () => S.fx.mix, v => { S.fx.mix = v; applyFx(); }, pct),
         cont(L('Tonalité'), () => S.fx.tone, v => { S.fx.tone = v; applyFx(); }, v => hz(400 * Math.pow(2, v * 5.5)))] };
-      if (S.sub === 3) {
-        const ids = [null, ...EFFECTS.map(m => m.id)], presets = Object.keys(e?.controls.presets || {});
-        return { subs, msg: L('Choisis un effet Open-XY, puis règle l\'envoi de chaque piste (ici ou dans Mix, M4).'), encs: [
-          ints(L('Effet'), () => Math.max(0, ids.indexOf(S.ofx.id)), v => chooseEffect(ids[v]), 0, ids.length - 1, k => ids[k] ? EFFECTS[k - 1].name : L('aucun')),
-          presets.length ? ints('Preset', () => S.ofx.preset ?? 0, v => { S.ofx.preset = v; S.ofx.v = { ...e.controls.presets[presets[v]] }; pushEffect(); }, 0, presets.length - 1, k => presets[k]) : null,
-          cont(L('Retour FX'), () => S.ofx.ret, v => { S.ofx.ret = v; applyFx(); }, pct),
-          cont(L('Envoi piste ') + (i + 1), () => T().ofx, v => { T().ofx = v; tp(); }, pct)] };
-      }
-      if (!e) return { subs, encs: nil, msg: S.ofx.id ? (effectError ? L('Effet indisponible : ') + effectError : L('Chargement de l\'effet…')) : L('Aucun effet : choisis-en un sur M4 (Bus).') };
-      if (S.sub === 2) return e.shift.length
-        ? { subs, msg: L('La rangée Shift de l\'effet : ses modes et son routage (sur l\'OP-XY, Shift tenu).'), encs: [0, 1, 2, 3].map(k => e.shift[k] ? effectDesc(e, e.shift[k]) : null) }
-        : { subs, encs: nil, msg: L('Cet effet n\'a pas de rangée Shift.') };
-      return { subs, msg: two ? L('Rappuie sur M2 pour l\'autre page de l\'effet.') : '', encs: effectSlots(e, !!(S.ofx.page && two)).map(q => q && effectDesc(e, q)) };
-    }
     case 'mix': {
-      const subs = [L('Piste'), L('Pistes 1–4'), L('Pistes 5–8'), L('Envois FX') + (S.mixFx ? ' 5–8' : ' 1–4')];
-      if (S.sub === 3) { const o = S.mixFx ? 4 : 0; return { subs, msg: (effect ? effect.name : L('Aucun effet')) + ' · ' + L('rappuie sur M4 pour les pistes ') + (S.mixFx ? '1–4' : '5–8'),
-        encs: [0, 1, 2, 3].map(k => cont(L('Piste ') + (o + k + 1), () => S.tracks[o + k].ofx, v => { S.tracks[o + k].ofx = v; pushTrack(o + k); }, pct)) }; }
+      const subs = [L('Piste'), L('Pistes 1–4'), L('Pistes 5–8'), '—'];
       if (S.sub === 0) return { subs, msg: L('Rappuie sur la piste sélectionnée pour la couper ou la rétablir.'), encs: [
         cont('Volume', () => T().vol, v => { T().vol = v; tp(); }, pct),
         cont(L('Panoramique'), () => (T().pan + 1) / 2, v => { T().pan = v * 2 - 1; tp(); }, v => { const p = Math.round(v * 200 - 100); return p === 0 ? L('centre') : (p < 0 ? 'G ' : 'D ') + Math.abs(p); }),
@@ -1069,7 +798,7 @@ function page() {
     case 'projects': {
       const list = projects();
       return { subs: [L('Charger'), L('Sauver'), L('Nouveau'), L('Exporter')], actions: true, encs: [
-        ints(L('Projet'), () => S.projectIdx, v => { S.projectIdx = v; save(); }, 0, list.length + DEMOS.length, k => list[k]?.name || demoAt(list, k)?.name || L('nouveau')), null, null, null],
+        ints(L('Projet'), () => S.projectIdx, v => { S.projectIdx = v; save(); }, 0, list.length, k => list[k]?.name || L('nouveau')), null, null, null],
         msg: L('M1 charge, M2 sauve, M3 repart de zéro, M4 exporte en fichier.') };
     }
     case 'bar':
@@ -1205,29 +934,6 @@ function scope(i) {
   const pts = []; for (let k = 0; k < 160; k++) { const v = c.buf[start + k * 3] || 0; pts.push(`${(24 + k * 432 / 159).toFixed(1)},${(150 - cl(v, -1, 1) * 55).toFixed(1)}`); }
   return `<path d="M24 150H456" stroke="#1d1f23"/><polyline points="${pts.join(' ')}" fill="none" stroke="#f2f3f4" stroke-width="1.4"/>`;
 }
-// L'écran du bus d'effet : son nom, le son qui en revient, et l'envoi de chaque piste.
-const ofxBuf = new Float32Array(1024);
-function effectScreen() {
-  const name = effect ? effect.name : S.ofx.id ? (effectError ? L('indisponible') : L('chargement…')) : L('aucun effet');
-  const who = effect ? EFFECTS.find(m => m.id === effect.id)?.maintainer || '' : '';
-  let body = bigTitle('fx' + (who ? ' · ' + who : ''), name);
-  if (effect?.shift.length) {
-    const v = effectValues(effect);
-    body += `<text x="456" y="52" font-size="9" fill="#8b9096" text-anchor="end" ${SCREEN_FONT}>${esc(effect.shift.map(q => q.mapping.labels[Math.min(q.mapping.labels.length - 1, Math.floor(v[q.id] * q.mapping.labels.length))]).join(' · '))}</text>`;
-  }
-  if (ctx && ofxAn) {
-    ofxAn.getFloatTimeDomainData(ofxBuf);
-    const pts = []; for (let k = 0; k < 160; k++) { const x = ofxBuf[k * 6] || 0; pts.push(`${(24 + k * 432 / 159).toFixed(1)},${(124 - cl(x * 3, -1, 1) * 30).toFixed(1)}`); }
-    body += `<path d="M24 124H456" stroke="#1d1f23"/><polyline points="${pts.join(' ')}" fill="none" stroke="${effect ? '#f2f3f4' : '#3a3d42'}" stroke-width="1.2"/>`;
-  }
-  // Les envois des huit pistes, à leurs couleurs.
-  S.tracks.forEach((t, k) => {
-    const x = 24 + k * 55, h = 24 * t.ofx;
-    body += `<rect x="${x}" y="172" width="44" height="24" fill="#141518"/><rect x="${x}" y="${(196 - h).toFixed(1)}" width="44" height="${h.toFixed(1)}" fill="${TRACK_COLORS[k]}" opacity="${t.ofx ? .9 : .3}"/>`;
-    body += `<text x="${x + 3}" y="169" font-size="7" fill="#6b7076" ${SCREEN_FONT}>${k + 1}</text>`;
-  });
-  return body;
-}
 function envGlyph(t) {
   const [a, d, s, r] = t.env, x0 = 24, w = 432, A = 40 + a * 90, D = 40 + d * 90, Sw = 80, Rr = 40 + r * 90, tot = A + D + Sw + Rr, k = w / tot;
   const y0 = 205, h = 100, ys = y0 - h * s;
@@ -1346,17 +1052,14 @@ function drawScreen(time) {
   let body = '', override = null, machineArt = '';
   if (S.mode === 'instrument') {
     if (S.sub === 3) body = bigTitle(L('Pas ') + (S.selStep + 1) + ' / ' + t.len, t.steps[S.selStep] ? (t.engine === 'b:drums' ? DRUM_NAMES[t.steps[S.selStep].n % 12] : noteName(t.steps[S.selStep].n)) : L('vide')) + patternGlyph(t);
-    else if (S.sub === 2 && S.tpage && isMachine(t.engine)) body = bigTitle(engineName(t.engine), L('enveloppe')) + envGlyph(t);
     else if (S.sub === 2) body = bigTitle(L('Piste ') + (S.track + 1), engineName(t.engine)) + scope(S.track);
     else if (isMachine(t.engine) && r.machine && r.display && r.scene) {
       try {
         const words = r.machine.controls.q31(machineValues(t, r.machine));
         const slots = machineSlots(r.machine, S.sub === 1).map((s, k) => s === null ? k : s);
-        const input = shownControls(words.slice(0, 8), slots);
+        const input = shownControls(words, slots);
         const elapsed = Math.min(8192, Math.max(0, Math.round(elapsedMs * 1.024)));
-        // Une machine à rangée Shift (mots 8..15) l'affiche quand on la règle, comme Shift tenu sur l'OP-XY.
-        const row = words.length > 8 ? { held: S.srow ? 1 : 0, line: S.sub === 1 ? 1 : 0, values: words.slice(8, 16) } : null;
-        r.scene.apply(r.display.tick(input, elapsed, r.serial, S.track, matchMedia('(prefers-reduced-motion: reduce)').matches, r.activity, r.model || 0, 0, [0, 0, 0, 0], null, { pan: 0, level: 0 }, 0, row));
+        r.scene.apply(r.display.tick(input, elapsed, r.serial, S.track, matchMedia('(prefers-reduced-motion: reduce)').matches, r.activity));
         machineArt = r.scene.svg();
         override = r.scene.header;
       } catch (e) { r.display = r.scene = null; body = bigTitle(engineName(t.engine), L('écran indisponible')); }
@@ -1389,8 +1092,6 @@ function drawScreen(time) {
       body += `<text x="28" y="${y}" font-size="11" fill="${sel ? ONACC : '#d6d8db'}" ${SCREEN_FONT}>${esc(name)}</text>`;
       if (list[idx]) body += `<text x="452" y="${y}" font-size="8" fill="${sel ? ONACC : '#6b7076'}" text-anchor="end" ${SCREEN_FONT}>${new Date(list[idx].date).toLocaleDateString(LANG === 'fr' ? 'fr-FR' : 'en-GB')}</text>`;
     });
-  } else if (S.mode === 'auxiliary' && S.sub > 0) {
-    body = effectScreen();
   } else if (S.mode === 'auxiliary') {
     body = bigTitle(L('Délai'), DIVS[S.fx.div].l + L(' · retour ') + Math.round(S.fx.fb * 100) + ' %');
     let a = 1; for (let k = 0; k < 9; k++) { const h = 90 * a; body += `<rect x="${24 + k * 48}" y="${(200 - h).toFixed(1)}" width="10" height="${h.toFixed(1)}" fill="${k ? ACC : '#f2f3f4'}" opacity="${k ? (.3 + .7 * S.fx.mix).toFixed(2) : 1}"/>`; a *= S.fx.fb * .9; }
@@ -1451,8 +1152,7 @@ function buildUI() {
     let y0 = null;
     el.addEventListener('pointerdown', e => { y0 = e.clientY; el.setPointerCapture(e.pointerId); });
     el.addEventListener('pointermove', e => { if (y0 == null) return; const dy = y0 - e.clientY; if (Math.abs(dy) >= 3) { const d = page().encs[k]; turn(k, Math.trunc(dy / 3) * (d?.int ? .34 : (e.shiftKey ? .25 : 1))); y0 = e.clientY; } });
-    // Relâché, annulé ou capture perdue (souris lâchée hors de la fenêtre) : l'encodeur ne suit plus la souris.
-    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => el.addEventListener(ev, () => { y0 = null; }));
+    el.addEventListener('pointerup', () => { y0 = null; });
     el.addEventListener('wheel', e => { e.preventDefault(); turn(k, e.deltaY < 0 ? 1 : -1); }, { passive: false });
     el.addEventListener('keydown', e => { if (['ArrowUp', 'ArrowRight'].includes(e.key)) { turn(k, 1); e.preventDefault(); } if (['ArrowDown', 'ArrowLeft'].includes(e.key)) { turn(k, -1); e.preventDefault(); } });
     $('encs').append(el); encEls.push(el);
@@ -1674,8 +1374,7 @@ function buildKeys() {
 }
 function renderKeys() {
   const set = KEY_ORDER.filter(id => keymap[id] != null).length;
-  let gone = false; try { gone = localStorage.getItem('xy-banner') === 'off'; } catch (e) {}
-  $('banner').hidden = set > 6 || wizard || gone;
+  $('banner').hidden = set > 6 || wizard;
   KEY_ORDER.forEach(id => {
     const c = kcEls[id], cc = keymap[id];
     c.classList.toggle('set', cc != null && cc >= 0); c.classList.toggle('learn', learnId === id);
@@ -1686,40 +1385,9 @@ function renderKeys() {
   if (wizard && learnId) { $('wizAsk').textContent = KEY_LABEL[learnId]; $('wizProg').textContent = (KEY_ORDER.indexOf(learnId) + 1) + ' / ' + KEY_ORDER.length; }
 }
 function flashKey(id) { const c = kcEls[id]; if (!c) return; c.classList.add('hit'); setTimeout(() => c.classList.remove('hit'), 150); }
-// Le mapping MIDI ne s'affiche que quand on veut associer des touches.
-function showMapping(on) {
-  $('mapSec').hidden = !on;
-  $('mapBtn').setAttribute('aria-expanded', on ? 'true' : 'false');
-  $('mapBtn').classList.toggle('on', on);
-  if (!on) { wizard = false; learnId = null; renderKeys(); }
-}
-// Infos : l'aide, ce que LAB_XY reproduit et les crédits, dans une fenêtre par-dessus.
-function showInfo(on) {
-  $('infoSec').hidden = !on;
-  $('infoBtn').setAttribute('aria-expanded', on ? 'true' : 'false');
-  $('infoBtn').classList.toggle('on', on);
-}
-$('infoBtn').onclick = () => showInfo($('infoSec').hidden);
-$('bannerClose').onclick = () => { try { localStorage.setItem('xy-banner', 'off'); } catch (e) {} $('banner').hidden = true; };
-// Thème visuel : mémorisé dans ce navigateur (appliqué avant l'affichage par index.html).
-function applyTheme(v) {
-  if (v) document.documentElement.dataset.theme = v; else delete document.documentElement.dataset.theme;
-  try { v ? localStorage.setItem('xy-theme', v) : localStorage.removeItem('xy-theme'); } catch (e) {}
-  const bar = getComputedStyle(document.documentElement).getPropertyValue('--bar').trim();
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bar || '#16343d');
-}
-$('themeSel').value = document.documentElement.dataset.theme || '';
-$('themeSel').onchange = () => { applyTheme($('themeSel').value); $('themeSel').blur(); };
-applyTheme($('themeSel').value);
-$('infoClose').onclick = () => showInfo(false);
-// Un clic hors de la fenêtre la ferme.
-['infoSec', 'mapSec'].forEach(id => $(id).addEventListener('pointerdown', e => { if (e.target.id === id) (id === 'infoSec' ? showInfo : showMapping)(false); }));
-$('mapBtn').onclick = () => showMapping($('mapSec').hidden);
-$('mapClose').onclick = () => showMapping(false);
 function startWizard() {
-  showMapping(true);
   if (!input) { toast(L('Allume d\'abord l\'instrument et branche l\'OP-XY')); return; }
-  wizard = true; learnId = KEY_ORDER[0]; renderKeys();
+  wizard = true; learnId = KEY_ORDER[0]; renderKeys(); $('wizard').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 function wizardNext() {
   const i = KEY_ORDER.indexOf(learnId);
@@ -1785,7 +1453,7 @@ function scrambleSound() {
   if (isMachine(t.engine)) {
     const m = R[i].machine; if (!m) { toast(L('Chargement de la machine…')); return; }
     machineValues(t, m);
-    for (const p of [...m.controls.parameters, ...shiftRow(m)]) {
+    for (const p of m.controls.parameters) {
       if (p.absent || /level|volume|^vol|gain|output/i.test(p.label + ' ' + p.id)) continue;
       if (p.mapping?.kind === 'enum') { const c = p.mapping.labels.length; t.mv[p.id] = (rnd(c) + .5) / c; }
       else t.mv[p.id] = mix(t.mv[p.id]);
@@ -1845,7 +1513,7 @@ function bindInput() {
   renderKeys();
 }
 function setStatus(c, t) { $('dot').className = 'dot ' + (c || ''); $('statusTxt').textContent = t; }
-$('inSel').onchange = () => { bindInput(); $('inSel').blur(); };
+$('inSel').onchange = bindInput;
 let powering = null;
 // Allume l'instrument (son, puis MIDI). Appelé par « Allumer », par le bouton de l'écran,
 // et par la première note, lecture ou effet joués alors que tout est éteint.
@@ -1869,10 +1537,7 @@ async function doPowerOn() {
 /* clavier d'ordinateur : A W S E D F T G Y H U J K, espace = lecture */
 const PC = 'awsedftgyhujk', pcDown = new Set();
 addEventListener('keydown', e => {
-  // Seuls les champs de saisie gardent leurs touches : un encodeur ou un bouton cliqué ne bloque plus les notes
-  // (les flèches restent à l'encodeur qui a le focus).
-  if (e.target.closest('input,select,textarea') || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
-  if (e.target.closest('.enc') && e.key.startsWith('Arrow')) return;
+  if (e.target.closest('input,select,textarea,.enc') || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
   const i = PC.indexOf(e.key.toLowerCase());
   if (i >= 0 && ctx) { pcDown.add(i); keyNoteOn(60 + i, .8); }
   if (i >= 0 && !ctx) wake();
@@ -1881,7 +1546,7 @@ addEventListener('keydown', e => {
   if (/^Digit[1-8]$/.test(e.code)) punchPress(+e.code.slice(5) - 1);
   if (e.key.toLowerCase() === 'z') { S.oct = Math.max(-36, S.oct - 12); save(); renderBar(); }
   if (e.key.toLowerCase() === 'x') { S.oct = Math.min(36, S.oct + 12); save(); renderBar(); }
-  if (e.key === 'Escape') { if (!$('infoSec').hidden) showInfo(false); else if (!$('mapSec').hidden) showMapping(false); else if (ctx) panicAll(); }
+  if (e.key === 'Escape' && ctx) panicAll();
 });
 addEventListener('keyup', e => { if (/^Digit[1-8]$/.test(e.code)) punchRelease(+e.code.slice(5) - 1); if (e.key.toLowerCase() === 'q') setFill(false); const i = PC.indexOf(e.key.toLowerCase()); if (i >= 0 && pcDown.has(i)) { pcDown.delete(i); keyNoteOff(60 + i); } });
 $('mSearch').addEventListener('input', renderBrowser);
@@ -2027,7 +1692,6 @@ $('offlineBtn').onclick = async () => {
       await Promise.all([fetch(base + 'engine.wasm'), fetch(base + 'panel.svg'), man.hasGray ? fetch(base + 'panel.grayscale.svg') : null]);
       b.textContent = L('Téléchargement des machines… {n} / {total}', { n: ++n, total: MACHINES.length });
     }
-    await Promise.all(EFFECTS.map(m => Promise.all([fetch(`effects/${m.id}/manifest.json`), fetch(`effects/${m.id}/engine.wasm`)])));
     b.textContent = L('Hors ligne : {n} machines prêtes', { n });
   } catch (e) { toast(L('Hors ligne impossible : ') + e.message); b.textContent = L('Préparer le hors ligne'); b.disabled = false; }
 };
@@ -2051,14 +1715,8 @@ try {
   else MACHINES = await (await fetch('machines/index.json')).json();
 }
 catch (e) { MACHINES = []; toast(L('Liste des machines introuvable : sers ce dossier par HTTP')); }
-try {
-  if (LOCAL) { await loadScript('effects/index.js'); EFFECTS = window.XY_EFFECT_INDEX || []; }
-  else EFFECTS = await (await fetch('effects/index.json')).json();
-} catch (e) { EFFECTS = []; }
 ENGINE_LIST = [...BUILTINS.map(b => b.id), ...MACHINES.map(m => 'm:' + m.id)];
 await openSharedLink();
-if (S.ofx.id && !EFFECTS.some(m => m.id === S.ofx.id)) S.ofx.id = null;
-if (S.ofx.id) buildEffect();  // ses réglages visibles avant d'allumer
 S.tracks.forEach(t => { if (!ENGINE_LIST.includes(t.engine)) t.engine = 'b:analog'; });
 S.tracks.forEach(t => { if (isMachine(t.engine) && !MACHINES.some(m => 'm:' + m.id === t.engine)) t.engine = 'b:analog'; });
 S.tracks.forEach((_, i) => { if (isMachine(S.tracks[i].engine)) buildNode(i); }); // écran des machines visible avant d'allumer
@@ -2067,8 +1725,7 @@ render(); requestAnimationFrame(frame);
 window.xyStudio = Object.freeze({
   seq: () => JSON.parse(JSON.stringify({ pat: S.pat, nextPat, songRow, songMode: S.songMode, song: S.song, track: S.track,
     steps: T().steps.slice(0, T().len), latched: [...latched[S.track].keys()], used: S.patterns.map((p, k) => patternUsed(k)) })),
-  status: () => ({ audio: ctx?.state || 'off', playing, effect: effect?.id || null, effectError,
-    fx: (() => { if (!ofxAn) return 0; const b = new Float32Array(1024); ofxAn.getFloatTimeDomainData(b); return +Math.sqrt(b.reduce((a, x) => a + x * x, 0) / b.length).toFixed(4); })(),
+  status: () => ({ audio: ctx?.state || 'off', playing,
     out: (() => { if (!outAn) return 0; const b = new Float32Array(2048); outAn.getFloatTimeDomainData(b); return +Math.sqrt(b.reduce((a, x) => a + x * x, 0) / b.length).toFixed(4); })(), tracks: S.tracks.map((t, i) => {
     let rms = 0; if (ctx) { const c = chain[i]; c.an.getFloatTimeDomainData(c.buf); rms = Math.sqrt(c.buf.reduce((a, x) => a + x * x, 0) / c.buf.length); }
     return { engine: t.engine, loaded: !!(R[i].node), error: R[i].error, rms: +rms.toFixed(4) }; }) }),
